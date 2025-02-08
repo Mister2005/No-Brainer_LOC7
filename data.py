@@ -6,10 +6,10 @@ base_data = [
     ["20-Litre Water Container", 20],
     ["30 kg Wheat Flour", 30],
     ["10-Litre Cooking Oil", 9],
-    ["Sofa", 90],
+    ["Sofa", 50],
     ["Table", 30],
-    ["Washing Machine", 150],
-    ["Fridge", 150],
+    ["Washing Machine", 70],
+    ["Fridge", 90],
     ["Plumbing Pipes", 2],
     ["Tool Kit", 10],
     ["Paint", 7]

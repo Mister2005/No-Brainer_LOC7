@@ -1,0 +1,12 @@
+streamlit
+folium
+streamlit-folium
+pandas
+sqlite3
+requests
+polyline
+inquirer
+itertools
+base64
+logging
+webbrowser

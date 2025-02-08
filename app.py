@@ -1,22 +1,113 @@
-import os
-import sys
+import sqlite3
 import logging
 import requests
 import polyline
-import webbrowser
-import inquirer
 import itertools
-import sqlite3
-from requests.adapters import HTTPAdapter, Retry
 import folium
+import base64
+import streamlit as st
+from requests.adapters import HTTPAdapter, Retry
+from streamlit_folium import folium_static
 
 # --- Configuration ---
-OPENWEATHER_API_KEY = "1f517453949779615799330eb9de60cd"  # Replace if needed
-MAX_TRUCK_CAPACITY = 150  # kg
-FIXED_TRUCK_COST = 100    # Fixed cost per truck
-COST_PER_KM = 5          # Cost per kilometer
-EXTERNAL_WAREHOUSE_COORDS = (40.7128, -74.0060)  # NYC coordinates for external warehouse
-EXTERNAL_ITEM_WEIGHT = 10  # Default weight for external items (kg)
+MAX_TRUCK_CAPACITY = 150
+FIXED_TRUCK_COST = 100
+COST_PER_KM = 5
+EXTERNAL_WAREHOUSE_COORDS = (40.7128, -74.0060)
+EXTERNAL_ITEM_WEIGHT = 10
+LOADING_GIF_PATH = "pickachu.gif"  # Your local GIF file
+
+# GIF Encoding Function
+def get_gif_base64(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+    
+LOADING_GIF = get_gif_base64(LOADING_GIF_PATH)
+
+# Retro Gaming UI Styling
+st.set_page_config(page_title="Logistics AI", page_icon="🚚", layout="wide")
+st.markdown(f"""
+<style>
+/* Base styles */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+html {{
+    font-family: 'Press Start 2P', cursive;
+    scroll-behavior: smooth;
+    color: #00FFFF; /* Cyan color */
+    background-color: #000000; /* Black background */
+}}
+
+.stApp {{
+    background: #000000; /* Black background */
+}}
+
+.st-emotion-cache-1jicfl2 {{
+    background: #000000; /* Black background */
+    border: 2px solid #00FFFF !important; /* Cyan border */
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 0 10px #00FFFF; /* Cyan glow */
+    margin: 1rem 0;
+}}
+
+.stButton>button {{
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    font-weight: 500 !important;
+    background-color: #00FFFF !important; /* Cyan background */
+    color: #000000 !important; /* Black text */
+    border: 2px solid #00FFFF !important; /* Cyan border */
+    font-family: 'Press Start 2P', cursive !important;
+}}
+
+.stButton>button:hover {{
+    background-color: #000000 !important; /* Black background */
+    color: #00FFFF !important; /* Cyan text */
+    border-color: #00FFFF !important; /* Cyan border */
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px #00FFFF; /* Cyan glow */
+}}
+
+.stTextInput>div>div>input {{
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    border: 2px solid #00FFFF !important; /* Cyan border */
+    background-color: #000000 !important; /* Black background */
+    color: #00FFFF !important; /* Cyan text */
+    font-family: 'Press Start 2P', cursive !important;
+}}
+
+.stAlert .stSuccess {{
+    background-color: #000000 !important; /* Black background */
+    border-left: 4px solid #00FF00 !important; /* Green border */
+    color: #00FF00 !important; /* Green text */
+}}
+
+.stAlert .stError {{
+    background-color: #000000 !important; /* Black background */
+    border-left: 4px solid #FF0000 !important; /* Red border */
+    color: #FF0000 !important; /* Red text */
+}}
+
+.stAlert .stWarning {{
+    background-color: #000000 !important; /* Black background */
+    border-left: 4px solid #FFFF00 !important; /* Yellow border */
+    color: #FFFF00 !important; /* Yellow text */
+}}
+
+.stSpinner>div>div {{
+    border-color: #00FFFF transparent transparent transparent !important; /* Cyan spinner */
+}}
+
+:root {{
+    --primary: #00FFFF; /* Cyan */
+    --success: #00FF00; /* Green */
+    --warning: #FFFF00; /* Yellow */
+    --danger: #FF0000; /* Red */
+}}
+</style>
+""", unsafe_allow_html=True)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -29,9 +120,7 @@ class GeoLocator:
     def parse_coordinate_input(coord_str):
         try:
             lat, lon = map(float, coord_str.strip().split(','))
-            if -90 <= lat <= 90 and -180 <= lon <= 180:
-                return (lat, lon)
-            return None
+            return (lat, lon) if (-90 <= lat <= 90 and -180 <= lon <= 180) else None
         except ValueError:
             return None
 
@@ -44,9 +133,7 @@ class GeoLocator:
             response = requests.get(url, params=params, headers=headers, timeout=10)
             response.raise_for_status()
             results = response.json()
-            if results:
-                return (float(results[0]['lat']), float(results[0]['lon']))
-            return None
+            return (float(results[0]['lat']), float(results[0]['lon'])) if results else None
         except Exception as e:
             logging.error(f"Geocoding error: {e}")
             return None
@@ -61,33 +148,9 @@ class WarehouseManager:
         products = set()
         for wh in warehouses:
             cursor.execute(f'SELECT Item FROM "{wh}"')
-            items = [row[0] for row in cursor.fetchall()]
-            products.update(items)
+            products.update(row[0] for row in cursor.fetchall())
         conn.close()
         return sorted(products)
-
-    @staticmethod
-    def get_customer_order():
-        products = WarehouseManager.get_products()
-        order = {}
-        print("\nAvailable products:", ", ".join(products))
-        print("Enter product names and quantities (leave product name empty to finish):")
-        while True:
-            product = input("Product name: ").strip()
-            if not product:
-                break
-            if product not in products:
-                print(f"Warning: {product} not found in local warehouses. Will try external allocation.")
-            while True:
-                try:
-                    qty = int(input(f"Quantity for {product}: "))
-                    if qty >= 0:
-                        order[product] = qty
-                        break
-                    print("Quantity cannot be negative")
-                except ValueError:
-                    print("Invalid number")
-        return order
 
     @staticmethod
     def allocate_items(order):
@@ -97,65 +160,52 @@ class WarehouseManager:
         current_truck = {"items": {}, "load": 0, "warehouses": set()}
 
         for product, needed in order.items():
-            # Check local warehouses first
             cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'data'")
             all_warehouses = [row[0] for row in cursor.fetchall()]
-            product_warehouse = None
-            weight_per_item = None
+            product_warehouse, weight_per_item = None, None
 
-            # Find any warehouse with the product to get weight
             for wh in all_warehouses:
                 cursor.execute(f'SELECT Quantity, `Weight per aItem (kg)` FROM "{wh}" WHERE Item = ?', (product,))
                 result = cursor.fetchone()
                 if result and result[0] > 0:
-                    product_warehouse = wh
-                    weight_per_item = result[1]
+                    product_warehouse, weight_per_item = wh, result[1]
                     break
 
             if not product_warehouse:
-                # Allocate from external warehouse
                 weight_per_item = EXTERNAL_ITEM_WEIGHT
                 total_weight = needed * weight_per_item
-                
                 if weight_per_item > MAX_TRUCK_CAPACITY:
-                    print(f"Product {product} requires {weight_per_item}kg per unit, exceeding truck capacity. Skipping.")
+                    st.error(f"⚠️ {product} exceeds truck capacity ({weight_per_item}kg/unit)")
                     continue
 
-                # Calculate number of external trucks needed
                 num_trucks = (total_weight + MAX_TRUCK_CAPACITY - 1) // MAX_TRUCK_CAPACITY
                 remaining_qty = needed
                 for _ in range(num_trucks):
                     truck_load = min(MAX_TRUCK_CAPACITY, total_weight)
                     items_in_truck = truck_load // weight_per_item
-                    external_truck = {
+                    trucks.append({
                         "items": {product: items_in_truck},
                         "load": truck_load,
                         "warehouses": {"external_warehouse"},
                         "external": True
-                    }
-                    trucks.append(external_truck)
+                    })
                     remaining_qty -= items_in_truck
                     total_weight -= truck_load
                 
                 if remaining_qty > 0:
-                    print(f"Warning: Couldn't allocate all {product} (remaining: {remaining_qty})")
+                    st.warning(f"⚠️ Partial {product} allocation ({remaining_qty} remaining)")
                 continue
 
-            # Local allocation logic
             while needed > 0:
-                available_warehouses = []
-                for wh in all_warehouses:
-                    cursor.execute(f'SELECT Quantity FROM "{wh}" WHERE Item = ?', (product,))
-                    qty = cursor.fetchone()[0]
-                    if qty > 0:
-                        available_warehouses.append(wh)
+                available_warehouses = [wh for wh in all_warehouses if cursor.execute(
+                    f'SELECT Quantity FROM "{wh}" WHERE Item = ?', (product,)).fetchone()[0] > 0]
 
                 if not available_warehouses:
                     break
 
                 for warehouse in available_warehouses:
-                    cursor.execute(f'SELECT Quantity FROM "{warehouse}" WHERE Item = ?', (product,))
-                    available = cursor.fetchone()[0]
+                    available = cursor.execute(f'SELECT Quantity FROM "{warehouse}" WHERE Item = ?', 
+                                             (product,)).fetchone()[0]
                     alloc = min(needed, available)
                     weight_total = alloc * weight_per_item
 
@@ -171,7 +221,8 @@ class WarehouseManager:
                     current_truck["warehouses"].add(warehouse)
                     needed -= alloc
 
-                    cursor.execute(f'UPDATE "{warehouse}" SET Quantity = Quantity - ? WHERE Item = ?', (alloc, product))
+                    cursor.execute(f'UPDATE "{warehouse}" SET Quantity = Quantity - ? WHERE Item = ?', 
+                                 (alloc, product))
                     conn.commit()
 
                     if needed == 0:
@@ -188,15 +239,14 @@ class RoutePlanner:
         retries = Retry(total=3, backoff_factor=1, status_forcelist=[500,502,503,504])
         self.session.mount('https://', HTTPAdapter(max_retries=retries))
 
-    def get_matrix(self, coordinates, annotation="distance"):
+    def get_matrix(self, coordinates):
         coord_str = ";".join(f"{pt[1]},{pt[0]}" for pt in coordinates)
-        url = f"http://router.project-osrm.org/table/v1/driving/{coord_str}"
-        try:
-            response = self.session.get(url, params={"annotations": annotation}, timeout=10)
-            return response.json().get(annotation + "s", [])
-        except Exception as e:
-            logging.error(f"Matrix error: {e}")
-            return None
+        response = self.session.get(
+            f"http://router.project-osrm.org/table/v1/driving/{coord_str}",
+            params={"annotations": "distance"},
+            timeout=10
+        )
+        return response.json().get('distances', []) if response.ok else None
 
     def plan_route(self, warehouses, destination):
         if not warehouses:
@@ -215,52 +265,76 @@ class RoutePlanner:
             ordered = [warehouses[i] for i in best_perm]
             coords = ";".join(f"{pt[1]},{pt[0]}" for pt in ordered + [destination])
 
-        try:
-            response = self.session.get(
-                f"http://router.project-osrm.org/route/v1/driving/{coords}",
-                params={"overview": "full", "geometries": "polyline"}
-            )
-            return response.json().get('routes', [{}])[0]
-        except Exception as e:
-            logging.error(f"Routing error: {e}")
-            return None
+        response = self.session.get(
+            f"http://router.project-osrm.org/route/v1/driving/{coords}",
+            params={"overview": "full", "geometries": "polyline"}
+        )
+        return response.json().get('routes', [{}])[0] if response.ok else None
 
 class MapVisualizer:
     @staticmethod
     def create_map(destination, routes, warehouses):
-        m = folium.Map(location=destination, zoom_start=12)
-        folium.Marker(destination, popup='Destination', icon=folium.Icon(color='red')).add_to(m)
+        m = folium.Map(location=destination, zoom_start=12, control_scale=True)
+        folium.Marker(
+            destination,
+            popup='Delivery Destination',
+            icon=folium.Icon(color='red', icon='flag', prefix='fa')
+        ).add_to(m)
         
-        # Add external warehouse marker
         folium.Marker(
             EXTERNAL_WAREHOUSE_COORDS,
             popup='External Warehouse',
-            icon=folium.Icon(color='black', icon='cloud')
+            icon=folium.Icon(color='black', icon='cloud', prefix='fa')
         ).add_to(m)
 
-        colors = ["blue", "green", "purple", "orange", "darkred", "lightred"]
+        colors = ["#00FFFF", "#FF00FF", "#00FF00", "#FFFF00", "#FF0000"]  # Retro colors
         for idx, route in enumerate(routes):
             points = polyline.decode(route['geometry'])
             folium.PolyLine(
                 points,
                 color=colors[idx % len(colors)],
-                weight=5,
-                opacity=0.5,
+                weight=4,
+                opacity=0.9,
                 tooltip=f"Truck {idx+1}: {route['distance']/1000:.1f}km"
             ).add_to(m)
-        
+
         conn = sqlite3.connect("warehouse.db")
         cursor = conn.cursor()
         cursor.execute("SELECT Latitude, Longitude, Warehouse_Name FROM data")
         for lat, lon, name in cursor.fetchall():
             folium.Marker(
                 (lat, lon),
-                popup=f'Warehouse {name}',
-                icon=folium.Icon(color='beige', icon='cloud')
+                popup=f'🏭 {name}',
+                icon=folium.Icon(color='gray', icon='warehouse', prefix='fa')
             ).add_to(m)
         conn.close()
-        
         return m
+
+def product_quantity_table():
+    products = WarehouseManager.get_products()
+    if 'quantities' not in st.session_state:
+        st.session_state.quantities = {p: 0 for p in products}
+
+    with st.container():
+        st.subheader("📦 Product Selection")
+        cols = st.columns([3, 1])
+        with cols[0]: st.markdown("**Product**")
+        with cols[1]: st.markdown("**Quantity**")
+
+        for product in products:
+            cols = st.columns([3, 1])
+            with cols[0]:
+                st.markdown(f'<div style="padding: 8px 0">{product}</div>', unsafe_allow_html=True)
+            with cols[1]:
+                st.session_state.quantities[product] = st.number_input(
+                    label="",
+                    min_value=0,
+                    value=st.session_state.quantities[product],
+                    key=f"qty_{product}",
+                    step=1
+                )
+
+    return {p: q for p, q in st.session_state.quantities.items() if q > 0}
 
 def merge_trucks(trucks, planner, destination, warehouse_coords):
     merged = True
@@ -280,75 +354,105 @@ def merge_trucks(trucks, planner, destination, warehouse_coords):
                     if route and ((FIXED_TRUCK_COST + (route['distance']/1000)*COST_PER_KM) < 
                         (FIXED_TRUCK_COST*2 + ((trucks[i]['route']['distance']+trucks[j]['route']['distance'])/1000)*COST_PER_KM)):
                         
-                        new_truck = {
+                        trucks = [t for k,t in enumerate(trucks) if k not in (i,j)] + [{
                             "load": combined_load,
                             "warehouses": set(warehouses),
                             "route": route
-                        }
-                        trucks = [t for k,t in enumerate(trucks) if k not in (i,j)] + [new_truck]
+                        }]
                         merged = True
                         break
             if merged: break
     return trucks
 
 def main():
-    order = WarehouseManager.get_customer_order()
-    trucks = WarehouseManager.allocate_items(order)
+    st.title("🚀 AI-Powered Logistics Optimizer")
     
-    destination = inquirer.prompt([inquirer.Text('dest', message="Destination (address or lat,lon):")])['dest']
-    destination = GeoLocator.parse_coordinate_input(destination) or GeoLocator.geocode_address(destination)
-    if not destination:
-        print("Invalid destination")
-        sys.exit(1)
+    with st.container():
+        col1, col2 = st.columns([2,1])
+        with col1:
+            order = product_quantity_table()
+        with col2:
+            st.subheader("📍 Delivery Destination")
+            destination = st.text_input("Enter address or coordinates (lat,lon):", 
+                                      help="Example: 40.7128,-74.0060 or New York City")
+            if destination:
+                parsed_dest = GeoLocator.parse_coordinate_input(destination) or GeoLocator.geocode_address(destination)
+                if not parsed_dest:
+                    st.error("❌ Invalid destination format or unknown location")
+                else:
+                    st.success("✅ Valid destination received")
 
-    planner = RoutePlanner()
-    warehouse_coords = {}
-    conn = sqlite3.connect("warehouse.db")
-    cursor = conn.cursor()
-    cursor.execute("SELECT Warehouse_Name, Latitude, Longitude FROM data")
-    warehouse_coords = {row[0]: (row[1], row[2]) for row in cursor.fetchall()}
-    conn.close()
-    
-    # Add external warehouse coordinates
-    warehouse_coords['external_warehouse'] = EXTERNAL_WAREHOUSE_COORDS
+    if not any(order.values()):
+        st.warning("🛒 Please select products to continue")
+        return
 
-    # Plan routes for all trucks
-    for truck in trucks:
-        if 'external' in truck:
-            # External truck route from external warehouse to destination
-            coords = [EXTERNAL_WAREHOUSE_COORDS]
-        else:
-            coords = [warehouse_coords[wh] for wh in truck["warehouses"]]
-        truck["route"] = planner.plan_route(coords, destination)
-        if not truck["route"]:
-            print(f"Failed to plan route for a truck. Check coordinates.")
-            sys.exit(1)
+    if st.button("✨ Optimize Delivery Plan", type="primary"):
+        loading_placeholder = st.empty()
+        loading_placeholder.markdown(
+            f"""<div style="text-align:center;">
+                <img src="data:image/gif;base64,{LOADING_GIF}" style="width:300px;border-radius:15px;">
+                <h3 style="color:#00FFFF;margin-top:10px;">Optimizing Routes & Costs...</h3>
+            </div>""",
+            unsafe_allow_html=True
+        )
+        
+        try:
+            planner = RoutePlanner()
+            warehouse_coords = {}
+            conn = sqlite3.connect("warehouse.db")
+            cursor = conn.cursor()
+            cursor.execute("SELECT Warehouse_Name, Latitude, Longitude FROM data")
+            warehouse_coords = {row[0]: (row[1], row[2]) for row in cursor.fetchall()}
+            conn.close()
+            warehouse_coords['external_warehouse'] = EXTERNAL_WAREHOUSE_COORDS
 
-    # Merge trucks (only local trucks)
-    local_trucks = [t for t in trucks if not t.get('external', False)]
-    external_trucks = [t for t in trucks if t.get('external', False)]
-    merged_local = merge_trucks(local_trucks, planner, destination, warehouse_coords)
-    trucks = merged_local + external_trucks
-    
-    # Calculate costs
-    total_cost = 0
-    print("\nFinal Truck Allocation:")
-    for i, truck in enumerate(trucks, 1):
-        cost = FIXED_TRUCK_COST + (truck["route"]["distance"]/1000) * COST_PER_KM
-        total_cost += cost
-        truck_type = "External" if truck.get('external', False) else "Local"
-        print(f"Truck {i} ({truck_type}): {truck['load']}kg | Cost: ${cost:.2f} | Distance: {truck['route']['distance']/1000:.1f}km")
-    print(f"\nTotal Estimated Cost: ${total_cost:.2f}")
+            parsed_dest = GeoLocator.parse_coordinate_input(destination) or GeoLocator.geocode_address(destination)
+            if not parsed_dest:
+                st.error("❌ Invalid destination format or unknown location")
+                return
 
-    # Generate map
-    map_obj = MapVisualizer.create_map(destination, [t["route"] for t in trucks], warehouse_coords)
-    map_file = "delivery_routes.html"
-    map_obj.save(map_file)
-    webbrowser.open(map_file)
+            trucks = WarehouseManager.allocate_items(order)
+            for truck in trucks:
+                coords = [EXTERNAL_WAREHOUSE_COORDS] if truck.get('external') else [warehouse_coords[wh] for wh in truck["warehouses"]]
+                truck["route"] = planner.plan_route(coords, parsed_dest)
+                if not truck["route"]:
+                    st.error("❌ Failed to plan route for some trucks")
+                    return
+
+            local_trucks = [t for t in trucks if not t.get('external', False)]
+            external_trucks = [t for t in trucks if t.get('external', False)]
+            merged_local = merge_trucks(local_trucks, planner, parsed_dest, warehouse_coords)
+            trucks = merged_local + external_trucks
+
+            loading_placeholder.empty()
+
+            with st.container():
+                st.subheader("📊 Optimization Results")
+                total_cost = 0
+                cols = st.columns(2)
+                for i, truck in enumerate(trucks, 1):
+                    with cols[0 if i%2 else 1]:
+                        with st.expander(f"Truck {i} Details", expanded=True):
+                            cost = FIXED_TRUCK_COST + (truck["route"]["distance"]/1000) * COST_PER_KM
+                            total_cost += cost
+                            emoji = "🌐" if truck.get('external') else "📦"
+                            st.markdown(f"""
+                            {emoji} **Type:** {'External' if truck.get('external') else 'Local'}  
+                            ⚖️ **Load:** {truck['load']}kg  
+                            🛣️ **Distance:** {truck['route']['distance']/1000:.1f}km  
+                            💸 **Cost:** ${cost:.2f}
+                            """)
+                
+                st.success(f"### Total Estimated Cost: ${total_cost:.2f}")
+
+            with st.container():
+                st.subheader("🗺️ Delivery Route Visualization")
+                map_obj = MapVisualizer.create_map(parsed_dest, [t["route"] for t in trucks], warehouse_coords)
+                folium_static(map_obj, height=500)
+
+        except Exception as e:
+            loading_placeholder.empty()
+            st.error(f"Error occurred: {str(e)}")
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        logging.error(f"Error: {e}")
-        sys.exit(1)
+    main()
