@@ -1,7 +1,6 @@
 import os
 import sys
 import logging
-import pip
 import requests
 import polyline
 import webbrowser
