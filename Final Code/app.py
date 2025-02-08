@@ -1,4 +1,3 @@
-from gettext import install
 import os
 import sys
 import logging
