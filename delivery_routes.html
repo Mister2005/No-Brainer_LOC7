@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7b24f8dfb38991f0ba30b21a5d7238be {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7b24f8dfb38991f0ba30b21a5d7238be" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7b24f8dfb38991f0ba30b21a5d7238be = L.map(
+                "map_7b24f8dfb38991f0ba30b21a5d7238be",
+                {
+                    center: [19.17343875, 72.8601197664381],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 12,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b271f03c1a09186968c098876b1618e4 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca target=\"_blank\" href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var marker_0138167f10bce996aeeb25f5307df177 = L.marker(
+                [19.17343875, 72.8601197664381],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_183cb2d9a1d0831e38a0740cd21203d3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_0138167f10bce996aeeb25f5307df177.setIcon(icon_183cb2d9a1d0831e38a0740cd21203d3);
+        
+    
+        var popup_b48001b2ffec394e25b83302c9a343dd = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_37b178b56150f6477ddaf7dd752bd16b = $(`<div id="html_37b178b56150f6477ddaf7dd752bd16b" style="width: 100.0%; height: 100.0%;">Destination</div>`)[0];
+                popup_b48001b2ffec394e25b83302c9a343dd.setContent(html_37b178b56150f6477ddaf7dd752bd16b);
+            
+        
+
+        marker_0138167f10bce996aeeb25f5307df177.bindPopup(popup_b48001b2ffec394e25b83302c9a343dd)
+        ;
+
+        
+    
+    
+            var marker_e4e546ac93a5148ab9f9e8c46049f53b = L.marker(
+                [18.936459, 72.836281],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_97f3f6a86f189eef177194f47577e6ab = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_e4e546ac93a5148ab9f9e8c46049f53b.setIcon(icon_97f3f6a86f189eef177194f47577e6ab);
+        
+    
+        var popup_96d1958e88a25d2403b4a6b4123833ea = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_c20c6f7908a4ffd1a46d5e6dd6a60721 = $(`<div id="html_c20c6f7908a4ffd1a46d5e6dd6a60721" style="width: 100.0%; height: 100.0%;">Warehouse: 1</div>`)[0];
+                popup_96d1958e88a25d2403b4a6b4123833ea.setContent(html_c20c6f7908a4ffd1a46d5e6dd6a60721);
+            
+        
+
+        marker_e4e546ac93a5148ab9f9e8c46049f53b.bindPopup(popup_96d1958e88a25d2403b4a6b4123833ea)
+        ;
+
+        
+    
+    
+            var marker_1bcd1e58b869b174828a1506d32b39b2 = L.marker(
+                [19.02577, 73.10157],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_7f1fab64daabb7a85d0b13adc6bca8d8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_1bcd1e58b869b174828a1506d32b39b2.setIcon(icon_7f1fab64daabb7a85d0b13adc6bca8d8);
+        
+    
+        var popup_cdc560426279158bc5e2efa69f970572 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0f58f450ce319345a626842a6ec23d24 = $(`<div id="html_0f58f450ce319345a626842a6ec23d24" style="width: 100.0%; height: 100.0%;">Warehouse: 2</div>`)[0];
+                popup_cdc560426279158bc5e2efa69f970572.setContent(html_0f58f450ce319345a626842a6ec23d24);
+            
+        
+
+        marker_1bcd1e58b869b174828a1506d32b39b2.bindPopup(popup_cdc560426279158bc5e2efa69f970572)
+        ;
+
+        
+    
+    
+            var marker_de6684c5258a71dd6071363f44ac5389 = L.marker(
+                [19.009773, 72.901756],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_3d074c94afbc4449e7897c809ad3b1a9 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_de6684c5258a71dd6071363f44ac5389.setIcon(icon_3d074c94afbc4449e7897c809ad3b1a9);
+        
+    
+        var popup_ba8518f62bf9a443d763797f8f51af6e = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_4a9c81510dc0c3b1522b152b479a4d29 = $(`<div id="html_4a9c81510dc0c3b1522b152b479a4d29" style="width: 100.0%; height: 100.0%;">Warehouse: 3</div>`)[0];
+                popup_ba8518f62bf9a443d763797f8f51af6e.setContent(html_4a9c81510dc0c3b1522b152b479a4d29);
+            
+        
+
+        marker_de6684c5258a71dd6071363f44ac5389.bindPopup(popup_ba8518f62bf9a443d763797f8f51af6e)
+        ;
+
+        
+    
+    
+            var marker_a6bec8e8a0a545ea0e2b697ceb29e484 = L.marker(
+                [19.0728, 72.8997],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_cfe94516c44573f5cbeda1fe29293710 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_a6bec8e8a0a545ea0e2b697ceb29e484.setIcon(icon_cfe94516c44573f5cbeda1fe29293710);
+        
+    
+        var popup_eefe67c31bf85c0f90540873c0271b95 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_f29249caad391d1051eee150973a2fe1 = $(`<div id="html_f29249caad391d1051eee150973a2fe1" style="width: 100.0%; height: 100.0%;">Warehouse: 4</div>`)[0];
+                popup_eefe67c31bf85c0f90540873c0271b95.setContent(html_f29249caad391d1051eee150973a2fe1);
+            
+        
+
+        marker_a6bec8e8a0a545ea0e2b697ceb29e484.bindPopup(popup_eefe67c31bf85c0f90540873c0271b95)
+        ;
+
+        
+    
+    
+            var marker_2ee54f94bf7edd229b739873594f2228 = L.marker(
+                [19.088, 73.1193],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_43afa2123f27de6d8aab3b5e5ebbdf12 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_2ee54f94bf7edd229b739873594f2228.setIcon(icon_43afa2123f27de6d8aab3b5e5ebbdf12);
+        
+    
+        var popup_9cbf914312aba64d84cae0ac96aa73dc = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_7f562e3bc5145dd0e5a2fb9d5dfccf0b = $(`<div id="html_7f562e3bc5145dd0e5a2fb9d5dfccf0b" style="width: 100.0%; height: 100.0%;">Warehouse: 5</div>`)[0];
+                popup_9cbf914312aba64d84cae0ac96aa73dc.setContent(html_7f562e3bc5145dd0e5a2fb9d5dfccf0b);
+            
+        
+
+        marker_2ee54f94bf7edd229b739873594f2228.bindPopup(popup_9cbf914312aba64d84cae0ac96aa73dc)
+        ;
+
+        
+    
+    
+            var marker_80ec833eb4cb763cbde08f68bdce5e88 = L.marker(
+                [19.2813, 73.048],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_abaeeade409ac4f60abaa7a1fcee0764 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_80ec833eb4cb763cbde08f68bdce5e88.setIcon(icon_abaeeade409ac4f60abaa7a1fcee0764);
+        
+    
+        var popup_e6fa12089431cebfdf68b7a7ba1a6485 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2a6f6ca9dbaaf2179e00eea9e757bd58 = $(`<div id="html_2a6f6ca9dbaaf2179e00eea9e757bd58" style="width: 100.0%; height: 100.0%;">Warehouse: 6</div>`)[0];
+                popup_e6fa12089431cebfdf68b7a7ba1a6485.setContent(html_2a6f6ca9dbaaf2179e00eea9e757bd58);
+            
+        
+
+        marker_80ec833eb4cb763cbde08f68bdce5e88.bindPopup(popup_e6fa12089431cebfdf68b7a7ba1a6485)
+        ;
+
+        
+    
+    
+            var marker_ac88dbaacd6a92ff9ccddaaa50157764 = L.marker(
+                [19.114, 72.8697],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_c475e392ad63656de4d9407d70dae9d1 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_ac88dbaacd6a92ff9ccddaaa50157764.setIcon(icon_c475e392ad63656de4d9407d70dae9d1);
+        
+    
+        var popup_469f155971a3d084332a44148d2e3330 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_c36803ca3648a512386ff03cb5e4375a = $(`<div id="html_c36803ca3648a512386ff03cb5e4375a" style="width: 100.0%; height: 100.0%;">Warehouse: 7</div>`)[0];
+                popup_469f155971a3d084332a44148d2e3330.setContent(html_c36803ca3648a512386ff03cb5e4375a);
+            
+        
+
+        marker_ac88dbaacd6a92ff9ccddaaa50157764.bindPopup(popup_469f155971a3d084332a44148d2e3330)
+        ;
+
+        
+    
+    
+            var marker_b90d459876559ef8be79fbe5765cce34 = L.marker(
+                [19.155, 72.849],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_cb79b099af45011e00d6be0d416ca82c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b90d459876559ef8be79fbe5765cce34.setIcon(icon_cb79b099af45011e00d6be0d416ca82c);
+        
+    
+        var popup_1eeeb68bf6907e1c271b7ca851c86d58 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2ee09431c22190a305874aa8b1394889 = $(`<div id="html_2ee09431c22190a305874aa8b1394889" style="width: 100.0%; height: 100.0%;">Warehouse: 8</div>`)[0];
+                popup_1eeeb68bf6907e1c271b7ca851c86d58.setContent(html_2ee09431c22190a305874aa8b1394889);
+            
+        
+
+        marker_b90d459876559ef8be79fbe5765cce34.bindPopup(popup_1eeeb68bf6907e1c271b7ca851c86d58)
+        ;
+
+        
+    
+    
+            var marker_9d86f2e377140c6f2d56aa6d9e03e6ba = L.marker(
+                [19.0176, 72.83],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_fc4b2863cecfc825c712dc499b4f1aa1 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_9d86f2e377140c6f2d56aa6d9e03e6ba.setIcon(icon_fc4b2863cecfc825c712dc499b4f1aa1);
+        
+    
+        var popup_37319d7e0b596726c0b5fed6513feb5d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8625867a8601583a4f73299e2ed47777 = $(`<div id="html_8625867a8601583a4f73299e2ed47777" style="width: 100.0%; height: 100.0%;">Warehouse: 9</div>`)[0];
+                popup_37319d7e0b596726c0b5fed6513feb5d.setContent(html_8625867a8601583a4f73299e2ed47777);
+            
+        
+
+        marker_9d86f2e377140c6f2d56aa6d9e03e6ba.bindPopup(popup_37319d7e0b596726c0b5fed6513feb5d)
+        ;
+
+        
+    
+    
+            var marker_ff54374d56e82f344d3ac45693c2aeca = L.marker(
+                [19.1116, 72.8697],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_6e188f7dfb175a00623d9e11e30a190c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_ff54374d56e82f344d3ac45693c2aeca.setIcon(icon_6e188f7dfb175a00623d9e11e30a190c);
+        
+    
+        var popup_38a8faf64df4b31cbc33dee0e0cb73a7 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2626d25af1ea8ef7c81768bff30d6f43 = $(`<div id="html_2626d25af1ea8ef7c81768bff30d6f43" style="width: 100.0%; height: 100.0%;">Warehouse: 10</div>`)[0];
+                popup_38a8faf64df4b31cbc33dee0e0cb73a7.setContent(html_2626d25af1ea8ef7c81768bff30d6f43);
+            
+        
+
+        marker_ff54374d56e82f344d3ac45693c2aeca.bindPopup(popup_38a8faf64df4b31cbc33dee0e0cb73a7)
+        ;
+
+        
+    
+    
+            var marker_e4777c58468b25efd5661e0d007cb232 = L.marker(
+                [19.12, 72.861],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_be47ceaab3e369b7d9e720c389ae519e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_e4777c58468b25efd5661e0d007cb232.setIcon(icon_be47ceaab3e369b7d9e720c389ae519e);
+        
+    
+        var popup_80ee0989fcd9483c6b8cc0a2f1404655 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_2053a7bf978631a92ba98655370ae9a3 = $(`<div id="html_2053a7bf978631a92ba98655370ae9a3" style="width: 100.0%; height: 100.0%;">Warehouse: 11</div>`)[0];
+                popup_80ee0989fcd9483c6b8cc0a2f1404655.setContent(html_2053a7bf978631a92ba98655370ae9a3);
+            
+        
+
+        marker_e4777c58468b25efd5661e0d007cb232.bindPopup(popup_80ee0989fcd9483c6b8cc0a2f1404655)
+        ;
+
+        
+    
+    
+            var marker_59b999bcf1e9c4f3c213247b7dcc32af = L.marker(
+                [19.077, 72.998],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_de17247d303609c1350245c021bad9c8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_59b999bcf1e9c4f3c213247b7dcc32af.setIcon(icon_de17247d303609c1350245c021bad9c8);
+        
+    
+        var popup_63319ea4fee4b6b47fd2da6e97b9765a = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_f426fa5665e4095bcc4fa3c4f47982f2 = $(`<div id="html_f426fa5665e4095bcc4fa3c4f47982f2" style="width: 100.0%; height: 100.0%;">Warehouse: 12</div>`)[0];
+                popup_63319ea4fee4b6b47fd2da6e97b9765a.setContent(html_f426fa5665e4095bcc4fa3c4f47982f2);
+            
+        
+
+        marker_59b999bcf1e9c4f3c213247b7dcc32af.bindPopup(popup_63319ea4fee4b6b47fd2da6e97b9765a)
+        ;
+
+        
+    
+    
+            var marker_d076969793a1f1e74f67541b1ddbab7e = L.marker(
+                [18.98, 72.83],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_df1ade141b6c50d7eaa98b591a113fb4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_d076969793a1f1e74f67541b1ddbab7e.setIcon(icon_df1ade141b6c50d7eaa98b591a113fb4);
+        
+    
+        var popup_8104fcfc6f6f1e12db9f9f87f8601730 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_06b663206a3fef6726f4128d400c844a = $(`<div id="html_06b663206a3fef6726f4128d400c844a" style="width: 100.0%; height: 100.0%;">Warehouse: 13</div>`)[0];
+                popup_8104fcfc6f6f1e12db9f9f87f8601730.setContent(html_06b663206a3fef6726f4128d400c844a);
+            
+        
+
+        marker_d076969793a1f1e74f67541b1ddbab7e.bindPopup(popup_8104fcfc6f6f1e12db9f9f87f8601730)
+        ;
+
+        
+    
+    
+            var marker_3fd7ab60bf0f4839376b9ebd79b3f0b7 = L.marker(
+                [19.096878, 73.129554],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_46b2def05ec37079bb7cdf92a913b89f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_3fd7ab60bf0f4839376b9ebd79b3f0b7.setIcon(icon_46b2def05ec37079bb7cdf92a913b89f);
+        
+    
+        var popup_198c191c6fd0b529f9c38c162e802301 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_7e40373b7848b408c4bd76b74bcab07c = $(`<div id="html_7e40373b7848b408c4bd76b74bcab07c" style="width: 100.0%; height: 100.0%;">Warehouse: 14</div>`)[0];
+                popup_198c191c6fd0b529f9c38c162e802301.setContent(html_7e40373b7848b408c4bd76b74bcab07c);
+            
+        
+
+        marker_3fd7ab60bf0f4839376b9ebd79b3f0b7.bindPopup(popup_198c191c6fd0b529f9c38c162e802301)
+        ;
+
+        
+    
+    
+            var marker_24ebca7ab474036dbe97ca31e07a5bf1 = L.marker(
+                [19.149901, 72.931134],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_155dd455def7a216478853028e2d0a2e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_24ebca7ab474036dbe97ca31e07a5bf1.setIcon(icon_155dd455def7a216478853028e2d0a2e);
+        
+    
+        var popup_01bb6fcbee2c37e549edb9b7ae9ad77b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_80a8ef2df5b2d971df33032615afb4e3 = $(`<div id="html_80a8ef2df5b2d971df33032615afb4e3" style="width: 100.0%; height: 100.0%;">Warehouse: 15</div>`)[0];
+                popup_01bb6fcbee2c37e549edb9b7ae9ad77b.setContent(html_80a8ef2df5b2d971df33032615afb4e3);
+            
+        
+
+        marker_24ebca7ab474036dbe97ca31e07a5bf1.bindPopup(popup_01bb6fcbee2c37e549edb9b7ae9ad77b)
+        ;
+
+        
+    
+    
+            var marker_ad48ff5911b175b332a31d02239f0005 = L.marker(
+                [19.266459, 73.072465],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_f8d4a4581c17a4f52446545faa29eed4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_ad48ff5911b175b332a31d02239f0005.setIcon(icon_f8d4a4581c17a4f52446545faa29eed4);
+        
+    
+        var popup_0ef6e42bad62d50ea1431d40372b124f = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_65dfc86ae29ab24077463a5eeb3c4f39 = $(`<div id="html_65dfc86ae29ab24077463a5eeb3c4f39" style="width: 100.0%; height: 100.0%;">Warehouse: 16</div>`)[0];
+                popup_0ef6e42bad62d50ea1431d40372b124f.setContent(html_65dfc86ae29ab24077463a5eeb3c4f39);
+            
+        
+
+        marker_ad48ff5911b175b332a31d02239f0005.bindPopup(popup_0ef6e42bad62d50ea1431d40372b124f)
+        ;
+
+        
+    
+    
+            var marker_fbb07a131c4985fcbbff650d282dc8bc = L.marker(
+                [19.279179, 72.966956],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_6329d18b63ac3768a8a7fdc3493bef6e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_fbb07a131c4985fcbbff650d282dc8bc.setIcon(icon_6329d18b63ac3768a8a7fdc3493bef6e);
+        
+    
+        var popup_a8098e7e501800babf622c0654491a53 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_bbdcd0f4a7d5d3b79651d65b1d8a74f0 = $(`<div id="html_bbdcd0f4a7d5d3b79651d65b1d8a74f0" style="width: 100.0%; height: 100.0%;">Warehouse: 17</div>`)[0];
+                popup_a8098e7e501800babf622c0654491a53.setContent(html_bbdcd0f4a7d5d3b79651d65b1d8a74f0);
+            
+        
+
+        marker_fbb07a131c4985fcbbff650d282dc8bc.bindPopup(popup_a8098e7e501800babf622c0654491a53)
+        ;
+
+        
+    
+    
+            var marker_99848e656b5907b319cf92a4ffc0a659 = L.marker(
+                [19.020867, 73.109634],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_18c493416c512ce7763c3a5298e71cfe = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_99848e656b5907b319cf92a4ffc0a659.setIcon(icon_18c493416c512ce7763c3a5298e71cfe);
+        
+    
+        var popup_8c84cb4cb550fe04606d3788ec2c14a9 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8856ef6bfee906c90fde0790cf696f54 = $(`<div id="html_8856ef6bfee906c90fde0790cf696f54" style="width: 100.0%; height: 100.0%;">Warehouse: 18</div>`)[0];
+                popup_8c84cb4cb550fe04606d3788ec2c14a9.setContent(html_8856ef6bfee906c90fde0790cf696f54);
+            
+        
+
+        marker_99848e656b5907b319cf92a4ffc0a659.bindPopup(popup_8c84cb4cb550fe04606d3788ec2c14a9)
+        ;
+
+        
+    
+    
+            var marker_40adaf27df2913ce74040d15f3a9c087 = L.marker(
+                [19.254655, 73.071864],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_5d4c0914e7adcc45ff5b90170388e111 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_40adaf27df2913ce74040d15f3a9c087.setIcon(icon_5d4c0914e7adcc45ff5b90170388e111);
+        
+    
+        var popup_ed60cc529a7bcf7ef77b48ae9e4c581d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_38bcad85ef92431345e9e5bd0600c04f = $(`<div id="html_38bcad85ef92431345e9e5bd0600c04f" style="width: 100.0%; height: 100.0%;">Warehouse: 19</div>`)[0];
+                popup_ed60cc529a7bcf7ef77b48ae9e4c581d.setContent(html_38bcad85ef92431345e9e5bd0600c04f);
+            
+        
+
+        marker_40adaf27df2913ce74040d15f3a9c087.bindPopup(popup_ed60cc529a7bcf7ef77b48ae9e4c581d)
+        ;
+
+        
+    
+    
+            var marker_2cb878630df01596cae33aae12952f55 = L.marker(
+                [19.035087, 73.108962],
+                {}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            var icon_f78653d4efc96f7c11f687360f56029e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "warehouse", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_2cb878630df01596cae33aae12952f55.setIcon(icon_f78653d4efc96f7c11f687360f56029e);
+        
+    
+        var popup_2b4569495b25840e073627a87d7cdc3d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_4d403c9c70e4d7f5512ef0164716ad95 = $(`<div id="html_4d403c9c70e4d7f5512ef0164716ad95" style="width: 100.0%; height: 100.0%;">Warehouse: 20</div>`)[0];
+                popup_2b4569495b25840e073627a87d7cdc3d.setContent(html_4d403c9c70e4d7f5512ef0164716ad95);
+            
+        
+
+        marker_2cb878630df01596cae33aae12952f55.bindPopup(popup_2b4569495b25840e073627a87d7cdc3d)
+        ;
+
+        
+    
+    
+            var poly_line_d5f4590fd9194f270f62ca596dd4b2b7 = L.polyline(
+                [[19.28125, 73.048], [19.28123, 73.04826], [19.28117, 73.04835], [19.28085, 73.04808], [19.28066, 73.04792], [19.27989, 73.04726], [19.27986, 73.04724], [19.27725, 73.04515], [19.2761, 73.04425], [19.27605, 73.04421], [19.27568, 73.04392], [19.27537, 73.04366], [19.27518, 73.04351], [19.27491, 73.04328], [19.27412, 73.04267], [19.27375, 73.04237], [19.27353, 73.04218], [19.27339, 73.04205], [19.27321, 73.04187], [19.27295, 73.0416], [19.27277, 73.04141], [19.27226, 73.04088], [19.27163, 73.04025], [19.27163, 73.04025], [19.27134, 73.03995], [19.27085, 73.03947], [19.27063, 73.03926], [19.27045, 73.03908], [19.27041, 73.03904], [19.27025, 73.03887], [19.26994, 73.03855], [19.26972, 73.03831], [19.26837, 73.03688], [19.26802, 73.03651], [19.26792, 73.03641], [19.26747, 73.0359], [19.2665, 73.0349], [19.26646, 73.03485], [19.26595, 73.03432], [19.26544, 73.03378], [19.2652, 73.03353], [19.26499, 73.03333], [19.26467, 73.03297], [19.26458, 73.03288], [19.26419, 73.03247], [19.2638, 73.03206], [19.2635, 73.03173], [19.2623, 73.03046], [19.2618, 73.02995], [19.26176, 73.02991], [19.26168, 73.02984], [19.26098, 73.02908], [19.26059, 73.02873], [19.26017, 73.02835], [19.25984, 73.02804], [19.25957, 73.02777], [19.25904, 73.02732], [19.25863, 73.02696], [19.25829, 73.02667], [19.25748, 73.02597], [19.25747, 73.02596], [19.25659, 73.02516], [19.25579, 73.02445], [19.25564, 73.02431], [19.25538, 73.02409], [19.25485, 73.02364], [19.25457, 73.0234], [19.25412, 73.02302], [19.25372, 73.02263], [19.25326, 73.02224], [19.25278, 73.02179], [19.25259, 73.02143], [19.25235, 73.0209], [19.25209, 73.02032], [19.252, 73.02007], [19.25184, 73.01967], [19.25142, 73.01851], [19.25129, 73.01824], [19.25115, 73.01811], [19.251, 73.01806], [19.2498, 73.01793], [19.24966, 73.01791], [19.24954, 73.0179], [19.2487, 73.01789], [19.24845, 73.01792], [19.24813, 73.01794], [19.24734, 73.01802], [19.24716, 73.01802], [19.24665, 73.01802], [19.24656, 73.01802], [19.24616, 73.01799], [19.24603, 73.01797], [19.24478, 73.01773], [19.24417, 73.01757], [19.24365, 73.01743], [19.24327, 73.01733], [19.24296, 73.01725], [19.2425, 73.01715], [19.24235, 73.01711], [19.24149, 73.0169], [19.24075, 73.0167], [19.24039, 73.01661], [19.23933, 73.01633], [19.23825, 73.01607], [19.23813, 73.01604], [19.2378, 73.01599], [19.23718, 73.01589], [19.23689, 73.01576], [19.23677, 73.01566], [19.23669, 73.01559], [19.23651, 73.01538], [19.23615, 73.01501], [19.23531, 73.01388], [19.23512, 73.01359], [19.23497, 73.01332], [19.23423, 73.01201], [19.23358, 73.01083], [19.23324, 73.01029], [19.23301, 73.00992], [19.23237, 73.00899], [19.23226, 73.00883], [19.23148, 73.00751], [19.23126, 73.0072], [19.23105, 73.00696], [19.23047, 73.00629], [19.23013, 73.0057], [19.22746, 73.00102], [19.22643, 72.99965], [19.22613, 72.99928], [19.22595, 72.9989], [19.22587, 72.99862], [19.22586, 72.99814], [19.22584, 72.99778], [19.22574, 72.99746], [19.22172, 72.9905], [19.22163, 72.99035], [19.22109, 72.98919], [19.22104, 72.98907], [19.22064, 72.98825], [19.22045, 72.98787], [19.22012, 72.9872], [19.21864, 72.9842], [19.2186, 72.98411], [19.21854, 72.98401], [19.21841, 72.98369], [19.2183, 72.98341], [19.21821, 72.98315], [19.21806, 72.9828], [19.21757, 72.97996], [19.21744, 72.97922], [19.21742, 72.97908], [19.21738, 72.97898], [19.21734, 72.97889], [19.21729, 72.97881], [19.21714, 72.97862], [19.21687, 72.97837], [19.21666, 72.97832], [19.21576, 72.97811], [19.21556, 72.97806], [19.21501, 72.978], [19.21445, 72.97797], [19.21422, 72.97794], [19.21398, 72.97787], [19.21384, 72.97782], [19.21373, 72.97779], [19.21362, 72.97776], [19.21264, 72.97743], [19.21237, 72.97702], [19.21183, 72.97645], [19.21166, 72.97627], [19.21156, 72.97631], [19.21147, 72.9763], [19.21139, 72.97627], [19.21131, 72.97616], [19.21106, 72.97587], [19.21086, 72.97566], [19.20957, 72.97436], [19.20935, 72.97395], [19.20732, 72.97187], [19.20686, 72.97136], [19.20023, 72.96437], [19.19987, 72.964], [19.19954, 72.96368], [19.19911, 72.96339], [19.19859, 72.96309], [19.19806, 72.96286], [19.19747, 72.96264], [19.1971, 72.96256], [19.19665, 72.96253], [19.19625, 72.96252], [19.19594, 72.96252], [19.1958, 72.96253], [19.19552, 72.96256], [19.19294, 72.96295], [19.19162, 72.96316], [19.19118, 72.9632], [19.18876, 72.96362], [19.18839, 72.96371], [19.18795, 72.96387], [19.1853, 72.96473], [19.18473, 72.96495], [19.18468, 72.96497], [19.18463, 72.96499], [19.18329, 72.96547], [19.18169, 72.96606], [19.18078, 72.96642], [19.17843, 72.96764], [19.17808, 72.9678], [19.17773, 72.96793], [19.17642, 72.96827], [19.1757, 72.96844], [19.17557, 72.96847], [19.17486, 72.96863], [19.17449, 72.96868], [19.17408, 72.96864], [19.17252, 72.96846], [19.17217, 72.96839], [19.17145, 72.96816], [19.17083, 72.96793], [19.17046, 72.96774], [19.1702, 72.96758], [19.16958, 72.96717], [19.1691, 72.96686], [19.16856, 72.96651], [19.16841, 72.96641], [19.16809, 72.96619], [19.16622, 72.96489], [19.16581, 72.9646], [19.16391, 72.96327], [19.16346, 72.96295], [19.16245, 72.96229], [19.16007, 72.96071], [19.15918, 72.9601], [19.15778, 72.95921], [19.15717, 72.95873], [19.15546, 72.95759], [19.15334, 72.95613], [19.15202, 72.95523], [19.15108, 72.9546], [19.1499, 72.95387], [19.14436, 72.95048], [19.13646, 72.94564], [19.13619, 72.94548], [19.13048, 72.942], [19.12753, 72.94022], [19.12679, 72.93983], [19.12586, 72.93942], [19.12476, 72.93896], [19.12453, 72.93881], [19.12417, 72.93866], [19.12408, 72.93862], [19.12401, 72.93859], [19.12407, 72.93841], [19.12415, 72.93818], [19.12425, 72.93792], [19.12462, 72.93661], [19.12469, 72.93608], [19.12485, 72.93272], [19.12504, 72.92967], [19.12504, 72.92963], [19.12507, 72.92876], [19.12509, 72.92755], [19.1251, 72.92741], [19.12509, 72.92716], [19.12508, 72.92603], [19.12511, 72.92548], [19.12515, 72.92524], [19.12557, 72.9228], [19.1257, 72.9224], [19.12571, 72.92236], [19.12592, 72.92193], [19.12619, 72.9217], [19.12651, 72.92152], [19.12827, 72.9209], [19.12846, 72.92077], [19.12862, 72.92057], [19.12869, 72.92036], [19.12873, 72.92018], [19.12869, 72.91996], [19.1286, 72.9198], [19.12841, 72.91959], [19.12838, 72.91958], [19.12825, 72.91948], [19.12812, 72.9194], [19.12735, 72.91881], [19.12594, 72.91753], [19.12583, 72.91744], [19.12511, 72.91678], [19.12505, 72.91671], [19.12494, 72.91659], [19.12491, 72.91652], [19.12481, 72.91619], [19.12439, 72.91466], [19.12386, 72.91266], [19.12368, 72.91202], [19.12365, 72.91174], [19.1237, 72.91134], [19.12384, 72.91015], [19.12385, 72.91006], [19.12386, 72.90965], [19.12381, 72.90922], [19.12364, 72.90893], [19.12335, 72.90869], [19.12329, 72.90866], [19.12299, 72.90856], [19.12199, 72.90835], [19.12156, 72.90825], [19.12126, 72.90807], [19.12092, 72.90779], [19.12063, 72.90726], [19.12052, 72.90705], [19.11988, 72.90581], [19.11966, 72.90518], [19.11935, 72.9041], [19.1193, 72.90374], [19.1193, 72.90333], [19.11935, 72.903], [19.11954, 72.90225], [19.11987, 72.90093], [19.12001, 72.90022], [19.12006, 72.90007], [19.12013, 72.89989], [19.12038, 72.89948], [19.1207, 72.89924], [19.12118, 72.899], [19.1227, 72.89839], [19.12286, 72.89831], [19.12297, 72.89823], [19.12314, 72.89812], [19.12343, 72.8979], [19.12362, 72.89771], [19.12379, 72.8975], [19.12404, 72.89715], [19.12423, 72.89681], [19.12435, 72.89656], [19.12447, 72.89623], [19.1245, 72.89603], [19.12458, 72.89565], [19.12462, 72.89435], [19.12467, 72.89406], [19.12475, 72.89376], [19.12517, 72.89244], [19.12521, 72.89232], [19.12545, 72.8918], [19.12576, 72.89128], [19.12583, 72.89113], [19.12595, 72.89087], [19.12619, 72.89034], [19.12679, 72.88947], [19.12696, 72.88923], [19.12703, 72.88916], [19.12716, 72.88902], [19.12815, 72.88775], [19.12817, 72.88772], [19.12822, 72.88765], [19.1284, 72.8874], [19.12891, 72.88671], [19.12909, 72.88634], [19.12911, 72.8863], [19.12924, 72.88591], [19.1293, 72.88537], [19.12931, 72.8852], [19.12937, 72.88169], [19.1294, 72.88065], [19.12941, 72.88054], [19.12942, 72.88047], [19.1295, 72.87997], [19.12978, 72.87814], [19.12987, 72.87763], [19.12994, 72.87733], [19.13003, 72.87703], [19.13013, 72.87673], [19.13027, 72.87641], [19.13041, 72.87612], [19.13061, 72.87575], [19.13078, 72.87551], [19.13095, 72.87532], [19.13116, 72.8751], [19.13149, 72.87483], [19.13181, 72.87471], [19.13208, 72.87467], [19.13268, 72.87464], [19.13299, 72.87462], [19.13353, 72.87458], [19.13427, 72.87442], [19.1344, 72.87437], [19.13521, 72.87405], [19.13606, 72.87357], [19.13696, 72.87307], [19.1377, 72.87246], [19.13773, 72.87244], [19.13783, 72.87236], [19.13838, 72.8718], [19.13847, 72.87171], [19.13891, 72.87102], [19.13896, 72.87095], [19.13912, 72.87065], [19.1392, 72.87043], [19.13932, 72.87008], [19.13949, 72.86948], [19.13957, 72.86921], [19.13962, 72.86886], [19.13973, 72.86819], [19.13973, 72.86813], [19.13974, 72.86796], [19.13975, 72.86764], [19.13975, 72.86759], [19.13968, 72.86711], [19.13965, 72.86695], [19.13918, 72.86556], [19.13917, 72.86551], [19.13908, 72.86505], [19.13905, 72.86479], [19.13895, 72.86407], [19.13889, 72.86362], [19.13886, 72.86321], [19.13898, 72.86263], [19.13911, 72.86203], [19.1394, 72.86055], [19.13957, 72.86015], [19.1398, 72.8596], [19.14019, 72.85886], [19.14061, 72.85793], [19.14062, 72.85791], [19.14076, 72.85757], [19.14082, 72.85737], [19.14086, 72.85698], [19.14087, 72.85673], [19.14085, 72.85643], [19.14075, 72.85603], [19.14059, 72.85531], [19.14051, 72.85501], [19.14039, 72.85463], [19.1406, 72.85463], [19.14069, 72.85464], [19.14115, 72.85469], [19.14123, 72.85471], [19.14147, 72.85474], [19.14156, 72.85475], [19.14214, 72.85491], [19.1424, 72.85498], [19.14321, 72.85523], [19.14419, 72.85554], [19.14487, 72.85574], [19.14497, 72.85576], [19.1451, 72.85579], [19.14566, 72.85589], [19.14654, 72.85595], [19.14763, 72.85604], [19.14848, 72.85611], [19.14942, 72.8562], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_d5f4590fd9194f270f62ca596dd4b2b7.bindTooltip(
+                `<div>
+                     Truck 1 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_80f2e8ecea7f1595d845da4036e8083f = L.polyline(
+                [[18.93646, 72.83628], [18.9365, 72.8361], [18.93652, 72.83578], [18.93654, 72.83543], [18.93659, 72.83544], [18.93684, 72.83542], [18.93735, 72.83535], [18.93768, 72.83528], [18.938, 72.83522], [18.93837, 72.83508], [18.93847, 72.8349], [18.93863, 72.8347], [18.93871, 72.83463], [18.93925, 72.8348], [18.93928, 72.8348], [18.9393, 72.8348], [18.93959, 72.8348], [18.93972, 72.8348], [18.93982, 72.83479], [18.9399, 72.83479], [18.94034, 72.83476], [18.94112, 72.83468], [18.94209, 72.83457], [18.94371, 72.8344], [18.94406, 72.83437], [18.94427, 72.83434], [18.94446, 72.83434], [18.94456, 72.83436], [18.94465, 72.83439], [18.94483, 72.83447], [18.94515, 72.83463], [18.94636, 72.83506], [18.94669, 72.83516], [18.94701, 72.83523], [18.94721, 72.83526], [18.94775, 72.83534], [18.94794, 72.83535], [18.94817, 72.83532], [18.94843, 72.83522], [18.94875, 72.83505], [18.94929, 72.8348], [18.94948, 72.83472], [18.94972, 72.83464], [18.95007, 72.83457], [18.95047, 72.83452], [18.95079, 72.83451], [18.9511, 72.83445], [18.95266, 72.83404], [18.95286, 72.83397], [18.9531, 72.83387], [18.95329, 72.83373], [18.95347, 72.83358], [18.95379, 72.83323], [18.95395, 72.83307], [18.9541, 72.83299], [18.95433, 72.83293], [18.95459, 72.83287], [18.95483, 72.83285], [18.95527, 72.8328], [18.9555, 72.83277], [18.95587, 72.83271], [18.95621, 72.83267], [18.95659, 72.83261], [18.95675, 72.83257], [18.95688, 72.8325], [18.957, 72.83236], [18.95723, 72.83212], [18.95739, 72.83202], [18.95756, 72.83199], [18.95795, 72.83195], [18.95822, 72.8319], [18.95865, 72.83177], [18.95884, 72.83173], [18.95922, 72.8317], [18.9601, 72.83171], [18.96031, 72.83173], [18.96063, 72.83181], [18.9609, 72.83188], [18.96111, 72.8319], [18.96143, 72.83191], [18.96187, 72.83192], [18.96241, 72.83197], [18.96273, 72.83199], [18.96355, 72.83202], [18.96363, 72.83203], [18.96389, 72.83205], [18.96456, 72.83213], [18.96475, 72.83216], [18.96496, 72.8322], [18.96501, 72.83221], [18.96531, 72.8323], [18.96563, 72.83239], [18.96607, 72.83251], [18.9664, 72.8326], [18.96698, 72.83266], [18.9676, 72.83268], [18.96775, 72.83268], [18.96803, 72.83269], [18.96812, 72.83268], [18.96841, 72.83266], [18.96889, 72.83263], [18.96917, 72.83261], [18.97051, 72.83255], [18.97074, 72.83254], [18.97124, 72.83254], [18.97166, 72.83255], [18.97178, 72.83255], [18.97192, 72.83256], [18.97209, 72.83261], [18.97226, 72.83268], [18.97246, 72.83282], [18.97271, 72.83305], [18.97284, 72.83316], [18.97291, 72.83322], [18.97309, 72.83336], [18.97323, 72.83345], [18.9733, 72.83348], [18.97345, 72.83353], [18.97408, 72.83373], [18.97426, 72.83376], [18.97452, 72.83374], [18.97488, 72.8337], [18.97544, 72.83357], [18.97575, 72.83351], [18.97607, 72.83347], [18.97628, 72.83345], [18.97638, 72.83344], [18.97671, 72.83343], [18.97707, 72.83349], [18.97719, 72.83352], [18.97726, 72.83354], [18.9775, 72.83359], [18.97849, 72.83377], [18.97868, 72.83381], [18.98043, 72.83425], [18.98102, 72.83439], [18.98209, 72.83475], [18.98323, 72.8351], [18.98373, 72.83523], [18.98429, 72.83534], [18.98499, 72.83543], [18.98774, 72.83576], [18.98831, 72.83581], [18.98896, 72.83582], [18.98973, 72.83577], [18.99035, 72.83569], [18.99067, 72.83565], [18.99087, 72.83565], [18.99113, 72.83571], [18.99137, 72.83584], [18.99208, 72.83628], [18.99231, 72.83637], [18.99261, 72.83641], [18.99451, 72.83658], [18.99527, 72.83663], [18.99564, 72.8367], [18.99617, 72.83687], [18.99663, 72.83712], [18.99713, 72.83738], [18.99745, 72.83751], [18.99784, 72.83753], [18.99831, 72.83753], [18.99889, 72.83754], [18.99929, 72.83761], [18.99956, 72.83766], [19.00051, 72.83782], [19.001, 72.83796], [19.00111, 72.838], [19.00153, 72.83814], [19.00208, 72.8383], [19.0023, 72.83836], [19.00245, 72.8384], [19.0031, 72.83854], [19.00331, 72.8386], [19.00359, 72.83869], [19.00393, 72.8388], [19.00413, 72.8388], [19.00442, 72.83889], [19.00449, 72.83891], [19.00469, 72.83899], [19.00495, 72.83915], [19.00508, 72.83925], [19.00522, 72.83937], [19.00531, 72.83946], [19.00539, 72.83954], [19.00546, 72.83962], [19.00561, 72.83976], [19.00562, 72.83978], [19.0058, 72.83994], [19.00608, 72.84013], [19.00643, 72.84039], [19.00648, 72.84042], [19.00666, 72.84053], [19.00698, 72.84072], [19.00739, 72.84092], [19.00752, 72.84099], [19.00757, 72.84101], [19.00775, 72.84107], [19.00794, 72.84113], [19.0082, 72.84122], [19.00838, 72.84128], [19.00846, 72.84131], [19.00877, 72.84144], [19.00886, 72.84147], [19.00912, 72.84159], [19.00914, 72.8416], [19.00917, 72.84161], [19.00949, 72.8418], [19.00964, 72.8419], [19.01013, 72.84221], [19.01046, 72.84242], [19.01073, 72.84259], [19.01106, 72.84282], [19.01111, 72.84294], [19.01202, 72.84354], [19.01291, 72.84413], [19.01326, 72.84432], [19.01349, 72.84448], [19.01375, 72.84465], [19.01395, 72.84478], [19.01478, 72.84534], [19.01553, 72.84589], [19.01569, 72.84601], [19.01606, 72.84629], [19.01621, 72.8464], [19.0163, 72.84647], [19.01638, 72.84653], [19.01667, 72.84675], [19.01702, 72.847], [19.01708, 72.84705], [19.01734, 72.84723], [19.01736, 72.84725], [19.01751, 72.84735], [19.01757, 72.84739], [19.01766, 72.84741], [19.01775, 72.84739], [19.01785, 72.84739], [19.01795, 72.84742], [19.01811, 72.84728], [19.01839, 72.84685], [19.01922, 72.84559], [19.02006, 72.84429], [19.02022, 72.84404], [19.02037, 72.84381], [19.02071, 72.84328], [19.02086, 72.84304], [19.02089, 72.84297], [19.02094, 72.84287], [19.021, 72.84268], [19.02101, 72.84257], [19.02103, 72.84216], [19.02107, 72.84203], [19.02112, 72.84197], [19.02118, 72.84196], [19.02125, 72.84196], [19.02153, 72.84219], [19.0217, 72.84231], [19.02187, 72.84242], [19.02199, 72.84246], [19.02215, 72.84248], [19.02238, 72.84248], [19.02248, 72.84247], [19.02261, 72.84245], [19.02278, 72.8424], [19.02288, 72.84236], [19.02297, 72.84231], [19.02314, 72.84214], [19.0233, 72.84189], [19.02353, 72.84153], [19.02372, 72.84123], [19.02429, 72.84091], [19.02456, 72.84076], [19.025, 72.84054], [19.0251, 72.84041], [19.02517, 72.84046], [19.02547, 72.84064], [19.02564, 72.84075], [19.02656, 72.84095], [19.028, 72.84125], [19.02856, 72.84135], [19.0293, 72.84153], [19.02954, 72.84158], [19.03, 72.84168], [19.03038, 72.84176], [19.03056, 72.8418], [19.03064, 72.84181], [19.03153, 72.842], [19.03202, 72.84204], [19.03208, 72.84205], [19.03251, 72.84208], [19.03319, 72.84214], [19.03424, 72.84223], [19.0354, 72.84231], [19.03616, 72.84233], [19.03702, 72.8422], [19.03818, 72.842], [19.03848, 72.84195], [19.03863, 72.84193], [19.03892, 72.84187], [19.03904, 72.84182], [19.04001, 72.84145], [19.04069, 72.84112], [19.04206, 72.84045], [19.04282, 72.84005], [19.04316, 72.83989], [19.04399, 72.83948], [19.0445, 72.83923], [19.04488, 72.83906], [19.04589, 72.83855], [19.04625, 72.83838], [19.04674, 72.83825], [19.04773, 72.83825], [19.04792, 72.83825], [19.04799, 72.83824], [19.04852, 72.83824], [19.04871, 72.83824], [19.05012, 72.83822], [19.05017, 72.83835], [19.05022, 72.83852], [19.05044, 72.8391], [19.05079, 72.84003], [19.05092, 72.8406], [19.0513, 72.84153], [19.0516, 72.84227], [19.05194, 72.8431], [19.0521, 72.8435], [19.05253, 72.84457], [19.05266, 72.84488], [19.05272, 72.84505], [19.05292, 72.84533], [19.05314, 72.84554], [19.05345, 72.8458], [19.05366, 72.84593], [19.05392, 72.84608], [19.05409, 72.84616], [19.05439, 72.84627], [19.05456, 72.84633], [19.05476, 72.84638], [19.05494, 72.84642], [19.05507, 72.84643], [19.05524, 72.84645], [19.05554, 72.84645], [19.05588, 72.84645], [19.05757, 72.84646], [19.05798, 72.84644], [19.05846, 72.84645], [19.05891, 72.84646], [19.05924, 72.84646], [19.0632, 72.84652], [19.06367, 72.84653], [19.07134, 72.84667], [19.07168, 72.84667], [19.0735, 72.84669], [19.07552, 72.84676], [19.07755, 72.84681], [19.07781, 72.84681], [19.07807, 72.84682], [19.07827, 72.84682], [19.07881, 72.84684], [19.08, 72.84689], [19.08013, 72.84689], [19.08038, 72.84688], [19.08059, 72.84684], [19.0811, 72.84673], [19.08224, 72.8465], [19.08333, 72.84627], [19.08364, 72.8462], [19.08387, 72.84616], [19.08419, 72.8461], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_80f2e8ecea7f1595d845da4036e8083f.bindTooltip(
+                `<div>
+                     Truck 2 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_88832d3788951b8a94be6ce68afe7e36 = L.polyline(
+                [[19.02577, 73.10129], [19.02537, 73.1013], [19.02537, 73.1013], [19.02477, 73.1013], [19.02416, 73.1013], [19.02327, 73.10115], [19.02299, 73.10094], [19.02258, 73.10062], [19.0224, 73.10049], [19.02213, 73.10028], [19.02312, 73.09889], [19.02322, 73.09877], [19.02346, 73.0985], [19.02383, 73.09798], [19.02414, 73.09755], [19.02469, 73.09678], [19.02493, 73.09652], [19.02843, 73.09161], [19.0287, 73.09109], [19.02959, 73.08972], [19.03046, 73.08853], [19.03082, 73.08806], [19.03228, 73.08595], [19.03246, 73.08567], [19.0326, 73.08543], [19.03335, 73.08412], [19.03359, 73.08367], [19.03363, 73.08361], [19.03369, 73.08356], [19.03446, 73.08241], [19.03451, 73.08233], [19.03586, 73.08046], [19.03646, 73.07961], [19.03663, 73.07939], [19.03722, 73.07857], [19.03731, 73.07845], [19.03736, 73.07838], [19.0374, 73.07832], [19.0375, 73.07817], [19.0377, 73.07791], [19.03782, 73.07775], [19.03792, 73.07759], [19.03802, 73.07743], [19.0381, 73.07726], [19.03818, 73.07708], [19.03824, 73.0769], [19.03829, 73.07671], [19.03832, 73.07652], [19.03835, 73.07633], [19.03836, 73.07614], [19.03837, 73.07591], [19.03835, 73.07575], [19.03832, 73.07556], [19.03825, 73.07518], [19.03807, 73.07467], [19.03796, 73.07448], [19.03785, 73.07432], [19.03673, 73.07272], [19.03635, 73.07226], [19.03515, 73.07051], [19.03498, 73.07026], [19.03447, 73.06952], [19.03416, 73.06895], [19.03048, 73.06357], [19.0299, 73.06284], [19.02409, 73.05431], [19.02389, 73.05402], [19.02377, 73.05382], [19.02371, 73.05372], [19.02355, 73.0534], [19.02262, 73.05156], [19.02251, 73.05133], [19.02241, 73.0511], [19.02232, 73.05086], [19.02225, 73.05062], [19.02219, 73.05037], [19.02215, 73.05012], [19.02212, 73.04986], [19.02212, 73.04961], [19.02212, 73.04935], [19.02215, 73.0491], [19.02219, 73.04884], [19.02245, 73.04713], [19.0225, 73.0468], [19.02276, 73.04515], [19.02284, 73.04463], [19.02291, 73.04398], [19.02329, 73.0415], [19.02332, 73.04133], [19.02335, 73.04118], [19.02338, 73.04103], [19.02342, 73.04088], [19.02347, 73.04074], [19.02352, 73.0406], [19.02358, 73.04047], [19.02366, 73.04034], [19.02373, 73.04021], [19.02382, 73.04009], [19.02472, 73.03893], [19.02481, 73.03882], [19.02552, 73.03797], [19.02574, 73.03778], [19.02619, 73.03728], [19.02638, 73.03706], [19.02707, 73.03627], [19.02831, 73.03484], [19.02844, 73.0347], [19.02874, 73.03439], [19.02901, 73.03411], [19.02956, 73.03359], [19.02964, 73.03349], [19.02972, 73.03339], [19.02978, 73.03327], [19.02983, 73.03315], [19.02987, 73.03302], [19.0299, 73.03289], [19.02991, 73.03276], [19.02992, 73.03263], [19.02991, 73.03254], [19.02991, 73.0325], [19.02989, 73.03236], [19.02985, 73.03223], [19.02969, 73.03161], [19.02968, 73.03156], [19.02965, 73.03144], [19.02964, 73.03132], [19.02963, 73.0312], [19.02964, 73.03107], [19.02966, 73.03096], [19.0297, 73.03084], [19.02975, 73.03073], [19.0298, 73.03062], [19.02987, 73.03053], [19.02993, 73.03044], [19.03001, 73.03035], [19.03009, 73.03027], [19.03018, 73.0302], [19.03028, 73.03014], [19.03038, 73.03009], [19.03049, 73.03005], [19.0306, 73.03002], [19.03071, 73.03001], [19.0381, 73.02892], [19.03851, 73.02882], [19.04195, 73.0284], [19.04221, 73.02834], [19.04247, 73.02825], [19.04272, 73.02813], [19.04296, 73.02799], [19.04319, 73.02783], [19.0434, 73.02764], [19.04428, 73.02683], [19.04469, 73.0265], [19.04989, 73.02197], [19.05021, 73.02167], [19.05193, 73.02005], [19.05219, 73.01986], [19.05246, 73.01969], [19.05275, 73.01955], [19.05305, 73.01944], [19.05336, 73.01937], [19.05367, 73.01932], [19.05398, 73.01931], [19.05421, 73.01931], [19.05439, 73.0193], [19.05764, 73.01923], [19.05851, 73.01918], [19.06041, 73.01912], [19.06077, 73.01911], [19.06124, 73.0191], [19.06148, 73.0191], [19.0619, 73.01906], [19.06234, 73.01903], [19.06257, 73.01901], [19.06267, 73.01898], [19.06273, 73.01895], [19.06283, 73.01891], [19.06292, 73.0189], [19.06624, 73.01884], [19.06638, 73.01882], [19.0665, 73.01878], [19.06653, 73.01875], [19.06682, 73.01808], [19.06687, 73.01795], [19.06689, 73.01788], [19.0669, 73.01781], [19.0671, 73.01507], [19.06726, 73.01455], [19.06743, 73.01255], [19.06749, 73.01204], [19.06791, 73.00601], [19.06788, 73.00531], [19.0679, 73.00498], [19.06807, 73.00272], [19.06815, 73.00178], [19.06821, 73.00122], [19.06832, 73.00062], [19.06839, 72.99988], [19.06891, 72.9935], [19.06896, 72.99275], [19.06904, 72.99199], [19.06925, 72.98953], [19.06926, 72.98936], [19.06936, 72.98807], [19.0694, 72.98753], [19.06939, 72.98723], [19.06934, 72.98698], [19.06925, 72.9867], [19.06915, 72.98644], [19.06905, 72.98623], [19.06901, 72.98616], [19.06884, 72.98591], [19.06866, 72.9857], [19.06854, 72.98558], [19.06766, 72.98479], [19.06738, 72.98453], [19.06523, 72.98224], [19.06495, 72.98191], [19.06476, 72.98164], [19.06419, 72.98056], [19.06415, 72.98048], [19.06411, 72.98039], [19.06375, 72.97947], [19.06363, 72.97914], [19.06337, 72.9781], [19.06284, 72.97573], [19.06219, 72.97293], [19.06168, 72.97077], [19.06099, 72.96779], [19.06033, 72.96502], [19.05969, 72.96245], [19.05937, 72.96117], [19.05896, 72.95962], [19.05893, 72.95944], [19.05887, 72.9592], [19.05874, 72.95853], [19.05858, 72.95795], [19.0585, 72.95758], [19.05847, 72.95747], [19.05839, 72.95719], [19.05832, 72.95696], [19.05786, 72.95567], [19.05784, 72.95561], [19.05722, 72.95387], [19.05719, 72.95381], [19.05713, 72.95363], [19.05708, 72.9535], [19.05667, 72.95234], [19.05256, 72.94083], [19.05223, 72.94019], [19.05107, 72.93692], [19.05131, 72.93664], [19.05147, 72.93654], [19.05163, 72.93643], [19.05192, 72.93627], [19.05302, 72.93555], [19.0532, 72.93542], [19.05337, 72.9353], [19.05354, 72.93518], [19.05404, 72.93479], [19.05419, 72.93466], [19.05435, 72.9345], [19.05452, 72.93434], [19.0547, 72.93414], [19.05487, 72.93392], [19.05523, 72.93344], [19.05559, 72.93291], [19.05595, 72.93232], [19.05605, 72.93211], [19.05613, 72.93191], [19.05619, 72.9317], [19.05625, 72.93144], [19.0563, 72.9312], [19.05646, 72.9299], [19.05655, 72.9292], [19.05658, 72.929], [19.05664, 72.92882], [19.05671, 72.92863], [19.0568, 72.92846], [19.05733, 72.92739], [19.06092, 72.92043], [19.06128, 72.91968], [19.06253, 72.9166], [19.06275, 72.91606], [19.06283, 72.9158], [19.0629, 72.91554], [19.06297, 72.91516], [19.06301, 72.91495], [19.0631, 72.91448], [19.06325, 72.91389], [19.06355, 72.91285], [19.06369, 72.91243], [19.06382, 72.91214], [19.06387, 72.91206], [19.06401, 72.91185], [19.06402, 72.91183], [19.0642, 72.91159], [19.06439, 72.91135], [19.06465, 72.91106], [19.06484, 72.91083], [19.06502, 72.91066], [19.06521, 72.91049], [19.0654, 72.91035], [19.0656, 72.91021], [19.06582, 72.9101], [19.06601, 72.91002], [19.06621, 72.90994], [19.06643, 72.90988], [19.06666, 72.90981], [19.0669, 72.90977], [19.06813, 72.90961], [19.06833, 72.90957], [19.06851, 72.90952], [19.06869, 72.90946], [19.06886, 72.90938], [19.06903, 72.90928], [19.06921, 72.90916], [19.06939, 72.90902], [19.06955, 72.90887], [19.06971, 72.9087], [19.06985, 72.90853], [19.06998, 72.90835], [19.07005, 72.9082], [19.07027, 72.90764], [19.0703, 72.90741], [19.0703, 72.90721], [19.07029, 72.90706], [19.07024, 72.90685], [19.0702, 72.90668], [19.06993, 72.90631], [19.06882, 72.90457], [19.06882, 72.90437], [19.06873, 72.90423], [19.06851, 72.90409], [19.06791, 72.9032], [19.06739, 72.90247], [19.06731, 72.90233], [19.06728, 72.90219], [19.06726, 72.90205], [19.06726, 72.90188], [19.06722, 72.9017], [19.06714, 72.90154], [19.06652, 72.9006], [19.0663, 72.90027], [19.06568, 72.89931], [19.06555, 72.89907], [19.06541, 72.89884], [19.06471, 72.89781], [19.06462, 72.89761], [19.06455, 72.89738], [19.06451, 72.89711], [19.06451, 72.89683], [19.06454, 72.89658], [19.06457, 72.89636], [19.06472, 72.89571], [19.06478, 72.89529], [19.06532, 72.89329], [19.06543, 72.89303], [19.06577, 72.89177], [19.06604, 72.89077], [19.06612, 72.89051], [19.06621, 72.89025], [19.06634, 72.89002], [19.06652, 72.88978], [19.06691, 72.88936], [19.06728, 72.88897], [19.06761, 72.88865], [19.06852, 72.88787], [19.06996, 72.88661], [19.07113, 72.88562], [19.07159, 72.88522], [19.07178, 72.88506], [19.07194, 72.8849], [19.07259, 72.88416], [19.07288, 72.88386], [19.07321, 72.88341], [19.07336, 72.88311], [19.07344, 72.88285], [19.0735, 72.8825], [19.07347, 72.88214], [19.07349, 72.88185], [19.07352, 72.88161], [19.07357, 72.8814], [19.07363, 72.88119], [19.07379, 72.88086], [19.07404, 72.88048], [19.07409, 72.88043], [19.07429, 72.88016], [19.07452, 72.87987], [19.07465, 72.87962], [19.07479, 72.8794], [19.07509, 72.87878], [19.07525, 72.87848], [19.07543, 72.87819], [19.07612, 72.87714], [19.0762, 72.877], [19.07628, 72.87686], [19.07635, 72.87672], [19.07641, 72.87657], [19.07646, 72.87642], [19.07649, 72.87625], [19.07651, 72.8761], [19.0765, 72.87594], [19.07649, 72.87579], [19.07646, 72.87565], [19.07643, 72.8755], [19.07638, 72.87536], [19.07632, 72.87519], [19.07621, 72.87498], [19.07594, 72.87447], [19.07569, 72.87384], [19.07559, 72.87372], [19.07539, 72.87328], [19.07519, 72.87292], [19.07508, 72.8727], [19.07496, 72.87246], [19.07493, 72.8724], [19.07473, 72.87196], [19.07471, 72.87192], [19.07453, 72.87148], [19.07432, 72.871], [19.07428, 72.8709], [19.07385, 72.86992], [19.07351, 72.86915], [19.07348, 72.86907], [19.07323, 72.86851], [19.0725, 72.86684], [19.07159, 72.86476], [19.07121, 72.86388], [19.07115, 72.86371], [19.07108, 72.86351], [19.07103, 72.86326], [19.07101, 72.86305], [19.07101, 72.86289], [19.07103, 72.86265], [19.07104, 72.86261], [19.07106, 72.86244], [19.07115, 72.86214], [19.07125, 72.86193], [19.07142, 72.86166], [19.07164, 72.86143], [19.07199, 72.86115], [19.07287, 72.86086], [19.07361, 72.86065], [19.07398, 72.86058], [19.07406, 72.86056], [19.0742, 72.8605], [19.0743, 72.86039], [19.0744, 72.86027], [19.07447, 72.86001], [19.07445, 72.85979], [19.07446, 72.85977], [19.07455, 72.85944], [19.0749, 72.85736], [19.07517, 72.85565], [19.07519, 72.85536], [19.07518, 72.85514], [19.07508, 72.85461], [19.07496, 72.85431], [19.07423, 72.85303], [19.07404, 72.85264], [19.074, 72.85253], [19.07389, 72.8521], [19.07375, 72.85194], [19.07371, 72.85183], [19.07369, 72.85158], [19.07369, 72.85127], [19.07372, 72.85095], [19.07376, 72.85073], [19.07406, 72.84893], [19.07414, 72.84876], [19.07415, 72.84872], [19.07433, 72.84786], [19.07446, 72.84709], [19.07448, 72.84699], [19.07449, 72.84659], [19.07461, 72.84658], [19.07511, 72.84661], [19.07691, 72.84669], [19.07787, 72.84671], [19.07859, 72.84672], [19.07885, 72.84672], [19.07931, 72.84672], [19.07969, 72.84672], [19.08007, 72.84672], [19.08029, 72.84671], [19.08036, 72.8467], [19.08046, 72.84669], [19.08057, 72.84666], [19.08072, 72.84663], [19.08118, 72.84654], [19.08173, 72.84644], [19.08187, 72.84641], [19.08261, 72.84629], [19.08289, 72.84623], [19.08302, 72.84621], [19.08333, 72.84615], [19.08366, 72.84609], [19.08407, 72.84604], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_88832d3788951b8a94be6ce68afe7e36.bindTooltip(
+                `<div>
+                     Truck 3 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f3b1d37ad226d9dbc4b52f35392f8c1e = L.polyline(
+                [[18.93646, 72.83628], [18.9365, 72.8361], [18.93652, 72.83578], [18.93654, 72.83543], [18.93659, 72.83544], [18.93684, 72.83542], [18.93735, 72.83535], [18.93768, 72.83528], [18.938, 72.83522], [18.93837, 72.83508], [18.93847, 72.8349], [18.93863, 72.8347], [18.93871, 72.83463], [18.93925, 72.8348], [18.93928, 72.8348], [18.9393, 72.8348], [18.93959, 72.8348], [18.93972, 72.8348], [18.93982, 72.83479], [18.9399, 72.83479], [18.94034, 72.83476], [18.94112, 72.83468], [18.94209, 72.83457], [18.94371, 72.8344], [18.94406, 72.83437], [18.94427, 72.83434], [18.94446, 72.83434], [18.94456, 72.83436], [18.94465, 72.83439], [18.94483, 72.83447], [18.94515, 72.83463], [18.94636, 72.83506], [18.94669, 72.83516], [18.94701, 72.83523], [18.94721, 72.83526], [18.94775, 72.83534], [18.94794, 72.83535], [18.94817, 72.83532], [18.94843, 72.83522], [18.94875, 72.83505], [18.94929, 72.8348], [18.94948, 72.83472], [18.94972, 72.83464], [18.95007, 72.83457], [18.95047, 72.83452], [18.95079, 72.83451], [18.9511, 72.83445], [18.95266, 72.83404], [18.95286, 72.83397], [18.9531, 72.83387], [18.95329, 72.83373], [18.95347, 72.83358], [18.95379, 72.83323], [18.95395, 72.83307], [18.9541, 72.83299], [18.95433, 72.83293], [18.95459, 72.83287], [18.95483, 72.83285], [18.95527, 72.8328], [18.9555, 72.83277], [18.95587, 72.83271], [18.95621, 72.83267], [18.95659, 72.83261], [18.95675, 72.83257], [18.95688, 72.8325], [18.957, 72.83236], [18.95723, 72.83212], [18.95739, 72.83202], [18.95756, 72.83199], [18.95795, 72.83195], [18.95822, 72.8319], [18.95865, 72.83177], [18.95884, 72.83173], [18.95922, 72.8317], [18.9601, 72.83171], [18.96031, 72.83173], [18.96063, 72.83181], [18.9609, 72.83188], [18.96111, 72.8319], [18.96143, 72.83191], [18.96187, 72.83192], [18.96241, 72.83197], [18.96273, 72.83199], [18.96355, 72.83202], [18.96363, 72.83203], [18.96389, 72.83205], [18.96456, 72.83213], [18.96475, 72.83216], [18.96496, 72.8322], [18.96501, 72.83221], [18.96531, 72.8323], [18.96563, 72.83239], [18.96607, 72.83251], [18.9664, 72.8326], [18.96698, 72.83266], [18.9676, 72.83268], [18.96775, 72.83268], [18.96803, 72.83269], [18.96812, 72.83268], [18.96841, 72.83266], [18.96889, 72.83263], [18.96917, 72.83261], [18.97051, 72.83255], [18.97074, 72.83254], [18.97124, 72.83254], [18.97166, 72.83255], [18.97178, 72.83255], [18.97192, 72.83256], [18.97209, 72.83261], [18.97226, 72.83268], [18.97246, 72.83282], [18.97271, 72.83305], [18.97284, 72.83316], [18.97291, 72.83322], [18.97309, 72.83336], [18.97323, 72.83345], [18.9733, 72.83348], [18.97345, 72.83353], [18.97408, 72.83373], [18.97426, 72.83376], [18.97452, 72.83374], [18.97488, 72.8337], [18.97544, 72.83357], [18.97575, 72.83351], [18.97607, 72.83347], [18.97628, 72.83345], [18.97638, 72.83344], [18.97671, 72.83343], [18.97707, 72.83349], [18.97719, 72.83352], [18.97726, 72.83354], [18.9775, 72.83359], [18.97849, 72.83377], [18.97868, 72.83381], [18.98043, 72.83425], [18.98102, 72.83439], [18.98209, 72.83475], [18.98323, 72.8351], [18.98373, 72.83523], [18.98429, 72.83534], [18.98499, 72.83543], [18.98774, 72.83576], [18.98831, 72.83581], [18.98896, 72.83582], [18.98973, 72.83577], [18.99035, 72.83569], [18.99067, 72.83565], [18.99087, 72.83565], [18.99113, 72.83571], [18.99137, 72.83584], [18.99208, 72.83628], [18.99231, 72.83637], [18.99261, 72.83641], [18.99451, 72.83658], [18.99527, 72.83663], [18.99564, 72.8367], [18.99617, 72.83687], [18.99663, 72.83712], [18.99713, 72.83738], [18.99745, 72.83751], [18.99784, 72.83753], [18.99831, 72.83753], [18.99889, 72.83754], [18.99929, 72.83761], [18.99956, 72.83766], [19.00051, 72.83782], [19.001, 72.83796], [19.00111, 72.838], [19.00153, 72.83814], [19.00208, 72.8383], [19.0023, 72.83836], [19.00245, 72.8384], [19.0031, 72.83854], [19.00331, 72.8386], [19.00359, 72.83869], [19.00393, 72.8388], [19.00413, 72.8388], [19.00442, 72.83889], [19.00449, 72.83891], [19.00469, 72.83899], [19.00495, 72.83915], [19.00508, 72.83925], [19.00522, 72.83937], [19.00531, 72.83946], [19.00539, 72.83954], [19.00546, 72.83962], [19.00561, 72.83976], [19.00562, 72.83978], [19.0058, 72.83994], [19.00608, 72.84013], [19.00643, 72.84039], [19.00648, 72.84042], [19.00666, 72.84053], [19.00698, 72.84072], [19.00739, 72.84092], [19.00752, 72.84099], [19.00757, 72.84101], [19.00775, 72.84107], [19.00794, 72.84113], [19.0082, 72.84122], [19.00838, 72.84128], [19.00846, 72.84131], [19.00877, 72.84144], [19.00886, 72.84147], [19.00912, 72.84159], [19.00914, 72.8416], [19.00917, 72.84161], [19.00949, 72.8418], [19.00964, 72.8419], [19.01013, 72.84221], [19.01046, 72.84242], [19.01073, 72.84259], [19.01106, 72.84282], [19.01111, 72.84294], [19.01202, 72.84354], [19.01291, 72.84413], [19.01326, 72.84432], [19.01349, 72.84448], [19.01375, 72.84465], [19.01395, 72.84478], [19.01478, 72.84534], [19.01553, 72.84589], [19.01569, 72.84601], [19.01606, 72.84629], [19.01621, 72.8464], [19.0163, 72.84647], [19.01638, 72.84653], [19.01667, 72.84675], [19.01702, 72.847], [19.01708, 72.84705], [19.01734, 72.84723], [19.01736, 72.84725], [19.01751, 72.84735], [19.01757, 72.84739], [19.01766, 72.84741], [19.01775, 72.84739], [19.01785, 72.84739], [19.01795, 72.84742], [19.01811, 72.84728], [19.01839, 72.84685], [19.01922, 72.84559], [19.02006, 72.84429], [19.02022, 72.84404], [19.02037, 72.84381], [19.02071, 72.84328], [19.02086, 72.84304], [19.02089, 72.84297], [19.02094, 72.84287], [19.021, 72.84268], [19.02101, 72.84257], [19.02103, 72.84216], [19.02107, 72.84203], [19.02112, 72.84197], [19.02118, 72.84196], [19.02125, 72.84196], [19.02153, 72.84219], [19.0217, 72.84231], [19.02187, 72.84242], [19.02199, 72.84246], [19.02215, 72.84248], [19.02238, 72.84248], [19.02248, 72.84247], [19.02261, 72.84245], [19.02278, 72.8424], [19.02288, 72.84236], [19.02297, 72.84231], [19.02314, 72.84214], [19.0233, 72.84189], [19.02353, 72.84153], [19.02372, 72.84123], [19.02429, 72.84091], [19.02456, 72.84076], [19.025, 72.84054], [19.0251, 72.84041], [19.02517, 72.84046], [19.02547, 72.84064], [19.02564, 72.84075], [19.02656, 72.84095], [19.028, 72.84125], [19.02856, 72.84135], [19.0293, 72.84153], [19.02954, 72.84158], [19.03, 72.84168], [19.03038, 72.84176], [19.03056, 72.8418], [19.03064, 72.84181], [19.03153, 72.842], [19.03202, 72.84204], [19.03208, 72.84205], [19.03251, 72.84208], [19.03319, 72.84214], [19.03424, 72.84223], [19.0354, 72.84231], [19.03616, 72.84233], [19.03702, 72.8422], [19.03818, 72.842], [19.03848, 72.84195], [19.03863, 72.84193], [19.03892, 72.84187], [19.03904, 72.84182], [19.04001, 72.84145], [19.04069, 72.84112], [19.04206, 72.84045], [19.04282, 72.84005], [19.04316, 72.83989], [19.04399, 72.83948], [19.0445, 72.83923], [19.04488, 72.83906], [19.04589, 72.83855], [19.04625, 72.83838], [19.04674, 72.83825], [19.04773, 72.83825], [19.04792, 72.83825], [19.04799, 72.83824], [19.04852, 72.83824], [19.04871, 72.83824], [19.05012, 72.83822], [19.05017, 72.83835], [19.05022, 72.83852], [19.05044, 72.8391], [19.05079, 72.84003], [19.05092, 72.8406], [19.0513, 72.84153], [19.0516, 72.84227], [19.05194, 72.8431], [19.0521, 72.8435], [19.05253, 72.84457], [19.05266, 72.84488], [19.05272, 72.84505], [19.05292, 72.84533], [19.05314, 72.84554], [19.05345, 72.8458], [19.05366, 72.84593], [19.05392, 72.84608], [19.05409, 72.84616], [19.05439, 72.84627], [19.05456, 72.84633], [19.05476, 72.84638], [19.05494, 72.84642], [19.05507, 72.84643], [19.05524, 72.84645], [19.05554, 72.84645], [19.05588, 72.84645], [19.05757, 72.84646], [19.05798, 72.84644], [19.05846, 72.84645], [19.05891, 72.84646], [19.05924, 72.84646], [19.0632, 72.84652], [19.06367, 72.84653], [19.07134, 72.84667], [19.07168, 72.84667], [19.0735, 72.84669], [19.07552, 72.84676], [19.07755, 72.84681], [19.07781, 72.84681], [19.07807, 72.84682], [19.07827, 72.84682], [19.07881, 72.84684], [19.08, 72.84689], [19.08013, 72.84689], [19.08038, 72.84688], [19.08059, 72.84684], [19.0811, 72.84673], [19.08224, 72.8465], [19.08333, 72.84627], [19.08364, 72.8462], [19.08387, 72.84616], [19.08419, 72.8461], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "darkblue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "darkblue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_f3b1d37ad226d9dbc4b52f35392f8c1e.bindTooltip(
+                `<div>
+                     Truck 4 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_364c99eb839e29e94ed7c1b439d5617b = L.polyline(
+                [[19.00998, 72.90168], [19.00994, 72.90158], [19.00969, 72.90092], [19.0111, 72.90083], [19.01108, 72.90003], [19.01101, 72.89881], [19.01099, 72.89837], [19.01371, 72.89828], [19.01972, 72.89801], [19.02157, 72.89793], [19.02249, 72.89788], [19.0272, 72.89767], [19.0275, 72.89766], [19.02783, 72.89757], [19.02794, 72.89754], [19.02813, 72.89745], [19.02872, 72.89725], [19.02946, 72.89694], [19.03098, 72.89685], [19.03104, 72.89683], [19.03137, 72.89672], [19.03144, 72.8967], [19.03211, 72.89646], [19.03235, 72.8964], [19.03272, 72.89629], [19.03315, 72.89613], [19.03329, 72.89608], [19.03334, 72.89606], [19.03347, 72.89602], [19.03373, 72.89594], [19.03394, 72.89587], [19.03407, 72.89583], [19.03452, 72.89568], [19.03478, 72.8956], [19.03498, 72.89553], [19.03516, 72.89547], [19.03543, 72.89539], [19.03601, 72.8952], [19.03636, 72.89508], [19.03659, 72.89504], [19.03686, 72.89499], [19.03741, 72.89498], [19.03786, 72.89492], [19.038, 72.8949], [19.03829, 72.89488], [19.03907, 72.89476], [19.03918, 72.89473], [19.03965, 72.89461], [19.03984, 72.8945], [19.04099, 72.89388], [19.04186, 72.89352], [19.04199, 72.89349], [19.04209, 72.89347], [19.04229, 72.89343], [19.04307, 72.89339], [19.04342, 72.89338], [19.04471, 72.89332], [19.04512, 72.8933], [19.04537, 72.89328], [19.04551, 72.89327], [19.04563, 72.89327], [19.04621, 72.89327], [19.04683, 72.89327], [19.04685, 72.89327], [19.047, 72.89328], [19.04769, 72.89333], [19.04773, 72.89334], [19.04849, 72.8933], [19.04879, 72.89329], [19.04923, 72.89331], [19.04929, 72.89332], [19.05006, 72.89358], [19.05076, 72.89387], [19.05086, 72.89367], [19.05139, 72.8927], [19.05185, 72.89187], [19.05191, 72.89176], [19.0522, 72.89126], [19.05223, 72.8912], [19.05259, 72.89073], [19.05283, 72.89041], [19.05286, 72.89037], [19.05332, 72.88988], [19.05371, 72.88958], [19.05395, 72.88938], [19.05408, 72.88927], [19.05454, 72.88893], [19.05471, 72.88882], [19.05516, 72.88851], [19.05544, 72.88831], [19.05609, 72.88783], [19.05655, 72.88751], [19.05661, 72.88747], [19.0569, 72.88727], [19.05698, 72.88722], [19.05732, 72.88699], [19.05789, 72.88655], [19.05798, 72.88648], [19.05807, 72.8864], [19.05869, 72.88596], [19.05878, 72.8859], [19.05922, 72.8856], [19.05924, 72.88558], [19.05994, 72.88507], [19.06073, 72.88449], [19.06096, 72.8843], [19.06108, 72.8842], [19.06154, 72.88382], [19.06194, 72.8835], [19.06202, 72.88344], [19.06207, 72.88351], [19.06236, 72.88389], [19.06254, 72.88413], [19.06287, 72.88453], [19.06309, 72.88481], [19.06321, 72.88496], [19.06326, 72.88502], [19.06332, 72.8851], [19.0637, 72.88554], [19.064, 72.88588], [19.06407, 72.88596], [19.06424, 72.88614], [19.06464, 72.88648], [19.06508, 72.88676], [19.06553, 72.887], [19.0658, 72.88716], [19.06601, 72.88732], [19.06625, 72.88753], [19.06706, 72.88828], [19.06718, 72.8884], [19.06735, 72.88847], [19.06743, 72.88848], [19.06754, 72.88847], [19.06762, 72.88845], [19.06961, 72.88681], [19.06996, 72.88661], [19.07113, 72.88562], [19.07159, 72.88522], [19.07178, 72.88506], [19.07194, 72.8849], [19.07259, 72.88416], [19.07288, 72.88386], [19.07321, 72.88341], [19.07336, 72.88311], [19.07344, 72.88285], [19.0735, 72.8825], [19.07347, 72.88214], [19.07349, 72.88185], [19.07352, 72.88161], [19.07357, 72.8814], [19.07363, 72.88119], [19.07379, 72.88086], [19.07404, 72.88048], [19.07409, 72.88043], [19.07429, 72.88016], [19.07452, 72.87987], [19.07465, 72.87962], [19.07479, 72.8794], [19.07509, 72.87878], [19.07525, 72.87848], [19.07543, 72.87819], [19.07612, 72.87714], [19.0762, 72.877], [19.07628, 72.87686], [19.07635, 72.87672], [19.07641, 72.87657], [19.07646, 72.87642], [19.07649, 72.87625], [19.07651, 72.8761], [19.0765, 72.87594], [19.07649, 72.87579], [19.07646, 72.87565], [19.07643, 72.8755], [19.07638, 72.87536], [19.07632, 72.87519], [19.07621, 72.87498], [19.07594, 72.87447], [19.07569, 72.87384], [19.07559, 72.87372], [19.07539, 72.87328], [19.07519, 72.87292], [19.07508, 72.8727], [19.07496, 72.87246], [19.07493, 72.8724], [19.07473, 72.87196], [19.07471, 72.87192], [19.07453, 72.87148], [19.07432, 72.871], [19.07428, 72.8709], [19.07385, 72.86992], [19.07351, 72.86915], [19.07348, 72.86907], [19.07323, 72.86851], [19.0725, 72.86684], [19.07159, 72.86476], [19.07121, 72.86388], [19.07115, 72.86371], [19.07108, 72.86351], [19.07103, 72.86326], [19.07101, 72.86305], [19.07101, 72.86289], [19.07103, 72.86265], [19.07104, 72.86261], [19.07106, 72.86244], [19.07115, 72.86214], [19.07125, 72.86193], [19.07142, 72.86166], [19.07164, 72.86143], [19.07199, 72.86115], [19.07287, 72.86086], [19.07361, 72.86065], [19.07398, 72.86058], [19.07406, 72.86056], [19.0742, 72.8605], [19.0743, 72.86039], [19.0744, 72.86027], [19.07447, 72.86001], [19.07445, 72.85979], [19.07446, 72.85977], [19.07455, 72.85944], [19.0749, 72.85736], [19.07517, 72.85565], [19.07519, 72.85536], [19.07518, 72.85514], [19.07508, 72.85461], [19.07496, 72.85431], [19.07423, 72.85303], [19.07404, 72.85264], [19.074, 72.85253], [19.07389, 72.8521], [19.07375, 72.85194], [19.07371, 72.85183], [19.07369, 72.85158], [19.07369, 72.85127], [19.07372, 72.85095], [19.07376, 72.85073], [19.07406, 72.84893], [19.07414, 72.84876], [19.07415, 72.84872], [19.07433, 72.84786], [19.07446, 72.84709], [19.07448, 72.84699], [19.07449, 72.84659], [19.07461, 72.84658], [19.07511, 72.84661], [19.07691, 72.84669], [19.07787, 72.84671], [19.07859, 72.84672], [19.07885, 72.84672], [19.07931, 72.84672], [19.07969, 72.84672], [19.08007, 72.84672], [19.08029, 72.84671], [19.08036, 72.8467], [19.08046, 72.84669], [19.08057, 72.84666], [19.08072, 72.84663], [19.08118, 72.84654], [19.08173, 72.84644], [19.08187, 72.84641], [19.08261, 72.84629], [19.08289, 72.84623], [19.08302, 72.84621], [19.08333, 72.84615], [19.08366, 72.84609], [19.08407, 72.84604], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_364c99eb839e29e94ed7c1b439d5617b.bindTooltip(
+                `<div>
+                     Truck 5 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_569797ca3ff0fef30779bdecd77a9326 = L.polyline(
+                [[19.02577, 73.10129], [19.02537, 73.1013], [19.02537, 73.1013], [19.02477, 73.1013], [19.02416, 73.1013], [19.02327, 73.10115], [19.02299, 73.10094], [19.02258, 73.10062], [19.0224, 73.10049], [19.02213, 73.10028], [19.02312, 73.09889], [19.02322, 73.09877], [19.02346, 73.0985], [19.02383, 73.09798], [19.02414, 73.09755], [19.02469, 73.09678], [19.02493, 73.09652], [19.02843, 73.09161], [19.0287, 73.09109], [19.02959, 73.08972], [19.03046, 73.08853], [19.03082, 73.08806], [19.03228, 73.08595], [19.03246, 73.08567], [19.0326, 73.08543], [19.03335, 73.08412], [19.03359, 73.08367], [19.03363, 73.08361], [19.03369, 73.08356], [19.03446, 73.08241], [19.03451, 73.08233], [19.03586, 73.08046], [19.03646, 73.07961], [19.03663, 73.07939], [19.03722, 73.07857], [19.03731, 73.07845], [19.03736, 73.07838], [19.0374, 73.07832], [19.0375, 73.07817], [19.0377, 73.07791], [19.03782, 73.07775], [19.03792, 73.07759], [19.03802, 73.07743], [19.0381, 73.07726], [19.03818, 73.07708], [19.03824, 73.0769], [19.03829, 73.07671], [19.03832, 73.07652], [19.03835, 73.07633], [19.03836, 73.07614], [19.03837, 73.07591], [19.03835, 73.07575], [19.03832, 73.07556], [19.03825, 73.07518], [19.03807, 73.07467], [19.03796, 73.07448], [19.03785, 73.07432], [19.03673, 73.07272], [19.03635, 73.07226], [19.03515, 73.07051], [19.03498, 73.07026], [19.03447, 73.06952], [19.03416, 73.06895], [19.03048, 73.06357], [19.0299, 73.06284], [19.02409, 73.05431], [19.02389, 73.05402], [19.02377, 73.05382], [19.02371, 73.05372], [19.02355, 73.0534], [19.02262, 73.05156], [19.02251, 73.05133], [19.02241, 73.0511], [19.02232, 73.05086], [19.02225, 73.05062], [19.02219, 73.05037], [19.02215, 73.05012], [19.02212, 73.04986], [19.02212, 73.04961], [19.02212, 73.04935], [19.02215, 73.0491], [19.02219, 73.04884], [19.02245, 73.04713], [19.0225, 73.0468], [19.02276, 73.04515], [19.02284, 73.04463], [19.02291, 73.04398], [19.02329, 73.0415], [19.02332, 73.04133], [19.02335, 73.04118], [19.02338, 73.04103], [19.02342, 73.04088], [19.02347, 73.04074], [19.02352, 73.0406], [19.02358, 73.04047], [19.02366, 73.04034], [19.02373, 73.04021], [19.02382, 73.04009], [19.02472, 73.03893], [19.02481, 73.03882], [19.02552, 73.03797], [19.02574, 73.03778], [19.02619, 73.03728], [19.02638, 73.03706], [19.02707, 73.03627], [19.02831, 73.03484], [19.02844, 73.0347], [19.02874, 73.03439], [19.02901, 73.03411], [19.02956, 73.03359], [19.02964, 73.03349], [19.02972, 73.03339], [19.02978, 73.03327], [19.02983, 73.03315], [19.02987, 73.03302], [19.0299, 73.03289], [19.02991, 73.03276], [19.02992, 73.03263], [19.02991, 73.03254], [19.02991, 73.0325], [19.02989, 73.03236], [19.02985, 73.03223], [19.02969, 73.03161], [19.02968, 73.03156], [19.02965, 73.03144], [19.02964, 73.03132], [19.02963, 73.0312], [19.02964, 73.03107], [19.02966, 73.03096], [19.0297, 73.03084], [19.02975, 73.03073], [19.0298, 73.03062], [19.02987, 73.03053], [19.02993, 73.03044], [19.03001, 73.03035], [19.03009, 73.03027], [19.03018, 73.0302], [19.03028, 73.03014], [19.03038, 73.03009], [19.03049, 73.03005], [19.0306, 73.03002], [19.03071, 73.03001], [19.0381, 73.02892], [19.03851, 73.02882], [19.04195, 73.0284], [19.04221, 73.02834], [19.04247, 73.02825], [19.04272, 73.02813], [19.04296, 73.02799], [19.04319, 73.02783], [19.0434, 73.02764], [19.04428, 73.02683], [19.04469, 73.0265], [19.04989, 73.02197], [19.05021, 73.02167], [19.05193, 73.02005], [19.05219, 73.01986], [19.05246, 73.01969], [19.05275, 73.01955], [19.05305, 73.01944], [19.05336, 73.01937], [19.05367, 73.01932], [19.05398, 73.01931], [19.05421, 73.01931], [19.05439, 73.0193], [19.05764, 73.01923], [19.05851, 73.01918], [19.06041, 73.01912], [19.06077, 73.01911], [19.06124, 73.0191], [19.06148, 73.0191], [19.0619, 73.01906], [19.06234, 73.01903], [19.06257, 73.01901], [19.06267, 73.01898], [19.06273, 73.01895], [19.06283, 73.01891], [19.06292, 73.0189], [19.06624, 73.01884], [19.06638, 73.01882], [19.0665, 73.01878], [19.06653, 73.01875], [19.06682, 73.01808], [19.06687, 73.01795], [19.06689, 73.01788], [19.0669, 73.01781], [19.0671, 73.01507], [19.06726, 73.01455], [19.06743, 73.01255], [19.06749, 73.01204], [19.06791, 73.00601], [19.06788, 73.00531], [19.0679, 73.00498], [19.06807, 73.00272], [19.06815, 73.00178], [19.06821, 73.00122], [19.06832, 73.00062], [19.06839, 72.99988], [19.06891, 72.9935], [19.06896, 72.99275], [19.06904, 72.99199], [19.06925, 72.98953], [19.06926, 72.98936], [19.06936, 72.98807], [19.0694, 72.98753], [19.06939, 72.98723], [19.06934, 72.98698], [19.06925, 72.9867], [19.06915, 72.98644], [19.06905, 72.98623], [19.06901, 72.98616], [19.06884, 72.98591], [19.06866, 72.9857], [19.06854, 72.98558], [19.06766, 72.98479], [19.06738, 72.98453], [19.06523, 72.98224], [19.06495, 72.98191], [19.06476, 72.98164], [19.06419, 72.98056], [19.06415, 72.98048], [19.06411, 72.98039], [19.06375, 72.97947], [19.06363, 72.97914], [19.06337, 72.9781], [19.06284, 72.97573], [19.06219, 72.97293], [19.06168, 72.97077], [19.06099, 72.96779], [19.06033, 72.96502], [19.05969, 72.96245], [19.05937, 72.96117], [19.05896, 72.95962], [19.05893, 72.95944], [19.05887, 72.9592], [19.05874, 72.95853], [19.05858, 72.95795], [19.0585, 72.95758], [19.05847, 72.95747], [19.05839, 72.95719], [19.05832, 72.95696], [19.05786, 72.95567], [19.05784, 72.95561], [19.05722, 72.95387], [19.05719, 72.95381], [19.05713, 72.95363], [19.05708, 72.9535], [19.05667, 72.95234], [19.05256, 72.94083], [19.05233, 72.94015], [19.05013, 72.93396], [19.04897, 72.93068], [19.04886, 72.93039], [19.04878, 72.9302], [19.04862, 72.92974], [19.04837, 72.92924], [19.04817, 72.92895], [19.04766, 72.92836], [19.04672, 72.92724], [19.04608, 72.92648], [19.04597, 72.92635], [19.04594, 72.92631], [19.04411, 72.92424], [19.04356, 72.92349], [19.04345, 72.92321], [19.0434, 72.9229], [19.04347, 72.92225], [19.04392, 72.92059], [19.04397, 72.92021], [19.04444, 72.91857], [19.04452, 72.91826], [19.04456, 72.91814], [19.04481, 72.91731], [19.04492, 72.91697], [19.04493, 72.91694], [19.04493, 72.91691], [19.04498, 72.91676], [19.04503, 72.91662], [19.0451, 72.91637], [19.04511, 72.91634], [19.04518, 72.91599], [19.0452, 72.91585], [19.04536, 72.91499], [19.04537, 72.91493], [19.04553, 72.91405], [19.04556, 72.91336], [19.04558, 72.91302], [19.04558, 72.91293], [19.04564, 72.91176], [19.04564, 72.91159], [19.04566, 72.91068], [19.04566, 72.91051], [19.04565, 72.91027], [19.04565, 72.91001], [19.04573, 72.90937], [19.04574, 72.90927], [19.04563, 72.9093], [19.04544, 72.90927], [19.04478, 72.90917], [19.04394, 72.90904], [19.04341, 72.90897], [19.04272, 72.90894], [19.04127, 72.90881], [19.04081, 72.90874], [19.04072, 72.90875], [19.04045, 72.90879], [19.04012, 72.90884], [19.03903, 72.90904], [19.03811, 72.90914], [19.03779, 72.9091], [19.0375, 72.90903], [19.03722, 72.90894], [19.03694, 72.90877], [19.03666, 72.90857], [19.03637, 72.90834], [19.03608, 72.90801], [19.03588, 72.9077], [19.0357, 72.90735], [19.03515, 72.90624], [19.0348, 72.90543], [19.03345, 72.90269], [19.03339, 72.90255], [19.03334, 72.90242], [19.03329, 72.90226], [19.03327, 72.90206], [19.03326, 72.90152], [19.03326, 72.9013], [19.03328, 72.90109], [19.0333, 72.9009], [19.03349, 72.89995], [19.03356, 72.89945], [19.03359, 72.89923], [19.0336, 72.89896], [19.03358, 72.89867], [19.03355, 72.89842], [19.03347, 72.89812], [19.03083, 72.89094], [19.03068, 72.89063], [19.03051, 72.89034], [19.02916, 72.88853], [19.029, 72.8883], [19.02878, 72.88793], [19.02774, 72.88574], [19.02747, 72.88515], [19.0253, 72.88061], [19.02493, 72.87979], [19.0246, 72.87912], [19.02444, 72.87885], [19.02426, 72.87856], [19.02398, 72.87817], [19.02264, 72.87658], [19.02249, 72.87643], [19.02239, 72.87634], [19.02217, 72.87621], [19.02053, 72.87513], [19.02041, 72.87505], [19.02003, 72.87482], [19.01918, 72.87428], [19.01844, 72.87376], [19.01743, 72.87307], [19.01702, 72.87286], [19.01658, 72.87263], [19.01599, 72.87237], [19.01547, 72.87216], [19.01494, 72.87201], [19.01446, 72.87188], [19.0133, 72.87162], [19.01308, 72.87155], [19.01287, 72.87146], [19.01262, 72.87133], [19.01235, 72.87116], [19.01214, 72.87101], [19.01194, 72.87084], [19.01168, 72.87055], [19.01141, 72.87021], [19.0113, 72.87003], [19.01122, 72.86991], [19.01108, 72.86961], [19.01092, 72.86915], [19.01081, 72.86874], [19.01076, 72.86835], [19.01076, 72.86796], [19.01077, 72.86765], [19.01082, 72.86733], [19.01093, 72.8667], [19.01095, 72.86645], [19.01096, 72.86622], [19.01094, 72.86598], [19.01088, 72.86577], [19.01078, 72.86549], [19.00967, 72.86316], [19.00914, 72.8621], [19.00884, 72.86138], [19.0085, 72.86075], [19.00828, 72.86029], [19.00815, 72.86002], [19.00804, 72.85975], [19.00781, 72.85915], [19.00752, 72.85846], [19.00737, 72.85814], [19.00731, 72.858], [19.00712, 72.85762], [19.0069, 72.85721], [19.0066, 72.85677], [19.00641, 72.85653], [19.00621, 72.85633], [19.00606, 72.8562], [19.00589, 72.85609], [19.00556, 72.85592], [19.00527, 72.85582], [19.0051, 72.85578], [19.005, 72.85577], [19.00464, 72.85576], [19.00322, 72.85581], [19.00234, 72.85582], [19.00129, 72.85577], [19.00091, 72.85574], [19.00066, 72.85569], [19.0004, 72.85563], [18.99887, 72.85501], [18.99836, 72.85481], [18.99768, 72.85458], [18.99673, 72.85417], [18.99626, 72.85393], [18.99408, 72.85284], [18.99366, 72.85262], [18.99284, 72.85224], [18.99129, 72.85146], [18.98418, 72.84811], [18.98313, 72.84761], [18.98162, 72.84689], [18.97981, 72.84604], [18.97917, 72.84576], [18.97877, 72.84556], [18.9784, 72.84544], [18.97796, 72.84532], [18.97748, 72.84522], [18.97717, 72.84515], [18.97695, 72.84512], [18.97662, 72.8451], [18.97615, 72.84509], [18.97569, 72.84512], [18.97526, 72.84518], [18.97455, 72.84531], [18.97366, 72.84556], [18.97305, 72.8457], [18.97245, 72.84583], [18.97187, 72.84594], [18.97095, 72.84606], [18.97044, 72.84611], [18.96994, 72.84613], [18.96951, 72.84612], [18.96631, 72.84588], [18.96585, 72.84586], [18.9655, 72.84578], [18.96478, 72.84559], [18.96407, 72.8454], [18.96373, 72.84528], [18.96343, 72.84518], [18.96154, 72.84443], [18.96107, 72.84428], [18.96075, 72.84415], [18.96055, 72.84404], [18.96036, 72.84391], [18.96019, 72.84378], [18.96004, 72.84363], [18.95991, 72.84352], [18.95975, 72.84342], [18.95952, 72.84335], [18.95894, 72.8432], [18.95857, 72.84311], [18.9579, 72.84293], [18.95718, 72.84273], [18.95703, 72.84267], [18.95691, 72.84259], [18.95669, 72.84254], [18.95449, 72.84199], [18.95284, 72.84157], [18.95272, 72.84154], [18.95157, 72.84125], [18.94905, 72.84062], [18.94874, 72.84054], [18.94535, 72.83972], [18.94448, 72.8395], [18.94043, 72.83851], [18.94011, 72.83844], [18.9399, 72.83839], [18.93914, 72.8382], [18.93885, 72.83813], [18.93824, 72.83798], [18.93823, 72.83787], [18.93837, 72.83719], [18.93842, 72.83695], [18.93844, 72.83687], [18.9385, 72.83655], [18.93855, 72.83634], [18.93848, 72.83594], [18.93844, 72.83572], [18.93812, 72.83576], [18.93741, 72.8358], [18.93652, 72.83578], [18.9365, 72.8361], [18.93646, 72.83628], [18.93642, 72.83645], [18.93685, 72.83642], [18.93718, 72.83639], [18.93745, 72.83639], [18.93792, 72.83638], [18.93813, 72.83637], [18.93855, 72.83634], [18.93848, 72.83594], [18.93844, 72.83572], [18.93836, 72.83524], [18.93837, 72.83508], [18.93847, 72.8349], [18.93863, 72.8347], [18.93871, 72.83463], [18.93925, 72.8348], [18.93928, 72.8348], [18.9393, 72.8348], [18.93959, 72.8348], [18.93972, 72.8348], [18.93982, 72.83479], [18.9399, 72.83479], [18.94034, 72.83476], [18.94112, 72.83468], [18.94209, 72.83457], [18.94371, 72.8344], [18.94406, 72.83437], [18.94427, 72.83434], [18.94446, 72.83434], [18.94456, 72.83436], [18.94465, 72.83439], [18.94483, 72.83447], [18.94515, 72.83463], [18.94636, 72.83506], [18.94669, 72.83516], [18.94701, 72.83523], [18.94721, 72.83526], [18.94775, 72.83534], [18.94794, 72.83535], [18.94817, 72.83532], [18.94843, 72.83522], [18.94875, 72.83505], [18.94929, 72.8348], [18.94948, 72.83472], [18.94972, 72.83464], [18.95007, 72.83457], [18.95047, 72.83452], [18.95079, 72.83451], [18.9511, 72.83445], [18.95266, 72.83404], [18.95286, 72.83397], [18.9531, 72.83387], [18.95329, 72.83373], [18.95347, 72.83358], [18.95379, 72.83323], [18.95395, 72.83307], [18.9541, 72.83299], [18.95433, 72.83293], [18.95459, 72.83287], [18.95483, 72.83285], [18.95527, 72.8328], [18.9555, 72.83277], [18.95587, 72.83271], [18.95621, 72.83267], [18.95659, 72.83261], [18.95675, 72.83257], [18.95688, 72.8325], [18.957, 72.83236], [18.95723, 72.83212], [18.95739, 72.83202], [18.95756, 72.83199], [18.95795, 72.83195], [18.95822, 72.8319], [18.95865, 72.83177], [18.95884, 72.83173], [18.95922, 72.8317], [18.9601, 72.83171], [18.96031, 72.83173], [18.96063, 72.83181], [18.9609, 72.83188], [18.96111, 72.8319], [18.96143, 72.83191], [18.96187, 72.83192], [18.96241, 72.83197], [18.96273, 72.83199], [18.96355, 72.83202], [18.96363, 72.83203], [18.96389, 72.83205], [18.96456, 72.83213], [18.96475, 72.83216], [18.96496, 72.8322], [18.96501, 72.83221], [18.96531, 72.8323], [18.96563, 72.83239], [18.96607, 72.83251], [18.9664, 72.8326], [18.96698, 72.83266], [18.9676, 72.83268], [18.96775, 72.83268], [18.96803, 72.83269], [18.96812, 72.83268], [18.96841, 72.83266], [18.96889, 72.83263], [18.96917, 72.83261], [18.97051, 72.83255], [18.97074, 72.83254], [18.97124, 72.83254], [18.97166, 72.83255], [18.97178, 72.83255], [18.97192, 72.83256], [18.97209, 72.83261], [18.97226, 72.83268], [18.97246, 72.83282], [18.97271, 72.83305], [18.97284, 72.83316], [18.97291, 72.83322], [18.97309, 72.83336], [18.97323, 72.83345], [18.9733, 72.83348], [18.97345, 72.83353], [18.97408, 72.83373], [18.97426, 72.83376], [18.97452, 72.83374], [18.97488, 72.8337], [18.97544, 72.83357], [18.97575, 72.83351], [18.97607, 72.83347], [18.97628, 72.83345], [18.97638, 72.83344], [18.97671, 72.83343], [18.97707, 72.83349], [18.97719, 72.83352], [18.97726, 72.83354], [18.9775, 72.83359], [18.97849, 72.83377], [18.97868, 72.83381], [18.98043, 72.83425], [18.98102, 72.83439], [18.98209, 72.83475], [18.98323, 72.8351], [18.98373, 72.83523], [18.98429, 72.83534], [18.98499, 72.83543], [18.98774, 72.83576], [18.98831, 72.83581], [18.98896, 72.83582], [18.98973, 72.83577], [18.99035, 72.83569], [18.99067, 72.83565], [18.99087, 72.83565], [18.99113, 72.83571], [18.99137, 72.83584], [18.99208, 72.83628], [18.99231, 72.83637], [18.99261, 72.83641], [18.99451, 72.83658], [18.99527, 72.83663], [18.99564, 72.8367], [18.99617, 72.83687], [18.99663, 72.83712], [18.99713, 72.83738], [18.99745, 72.83751], [18.99784, 72.83753], [18.99831, 72.83753], [18.99889, 72.83754], [18.99929, 72.83761], [18.99956, 72.83766], [19.00051, 72.83782], [19.001, 72.83796], [19.00111, 72.838], [19.00153, 72.83814], [19.00208, 72.8383], [19.0023, 72.83836], [19.00245, 72.8384], [19.0031, 72.83854], [19.00331, 72.8386], [19.00359, 72.83869], [19.00393, 72.8388], [19.00413, 72.8388], [19.00442, 72.83889], [19.00449, 72.83891], [19.00469, 72.83899], [19.00495, 72.83915], [19.00508, 72.83925], [19.00522, 72.83937], [19.00531, 72.83946], [19.00539, 72.83954], [19.00546, 72.83962], [19.00561, 72.83976], [19.00562, 72.83978], [19.0058, 72.83994], [19.00608, 72.84013], [19.00643, 72.84039], [19.00648, 72.84042], [19.00666, 72.84053], [19.00698, 72.84072], [19.00739, 72.84092], [19.00752, 72.84099], [19.00757, 72.84101], [19.00775, 72.84107], [19.00794, 72.84113], [19.0082, 72.84122], [19.00838, 72.84128], [19.00846, 72.84131], [19.00877, 72.84144], [19.00886, 72.84147], [19.00912, 72.84159], [19.00914, 72.8416], [19.00917, 72.84161], [19.00949, 72.8418], [19.00964, 72.8419], [19.01013, 72.84221], [19.01046, 72.84242], [19.01073, 72.84259], [19.01106, 72.84282], [19.01111, 72.84294], [19.01202, 72.84354], [19.01291, 72.84413], [19.01326, 72.84432], [19.01349, 72.84448], [19.01375, 72.84465], [19.01395, 72.84478], [19.01478, 72.84534], [19.01553, 72.84589], [19.01569, 72.84601], [19.01606, 72.84629], [19.01621, 72.8464], [19.0163, 72.84647], [19.01638, 72.84653], [19.01667, 72.84675], [19.01702, 72.847], [19.01708, 72.84705], [19.01734, 72.84723], [19.01736, 72.84725], [19.01751, 72.84735], [19.01757, 72.84739], [19.01766, 72.84741], [19.01775, 72.84739], [19.01785, 72.84739], [19.01795, 72.84742], [19.01811, 72.84728], [19.01839, 72.84685], [19.01922, 72.84559], [19.02006, 72.84429], [19.02022, 72.84404], [19.02037, 72.84381], [19.02071, 72.84328], [19.02086, 72.84304], [19.02089, 72.84297], [19.02094, 72.84287], [19.021, 72.84268], [19.02101, 72.84257], [19.02103, 72.84216], [19.02107, 72.84203], [19.02112, 72.84197], [19.02118, 72.84196], [19.02125, 72.84196], [19.02153, 72.84219], [19.0217, 72.84231], [19.02187, 72.84242], [19.02199, 72.84246], [19.02215, 72.84248], [19.02238, 72.84248], [19.02248, 72.84247], [19.02261, 72.84245], [19.02278, 72.8424], [19.02288, 72.84236], [19.02297, 72.84231], [19.02314, 72.84214], [19.0233, 72.84189], [19.02353, 72.84153], [19.02372, 72.84123], [19.02429, 72.84091], [19.02456, 72.84076], [19.025, 72.84054], [19.0251, 72.84041], [19.02517, 72.84046], [19.02547, 72.84064], [19.02564, 72.84075], [19.02656, 72.84095], [19.028, 72.84125], [19.02856, 72.84135], [19.0293, 72.84153], [19.02954, 72.84158], [19.03, 72.84168], [19.03038, 72.84176], [19.03056, 72.8418], [19.03064, 72.84181], [19.03153, 72.842], [19.03202, 72.84204], [19.03208, 72.84205], [19.03251, 72.84208], [19.03319, 72.84214], [19.03424, 72.84223], [19.0354, 72.84231], [19.03616, 72.84233], [19.03702, 72.8422], [19.03818, 72.842], [19.03848, 72.84195], [19.03863, 72.84193], [19.03892, 72.84187], [19.03904, 72.84182], [19.04001, 72.84145], [19.04069, 72.84112], [19.04206, 72.84045], [19.04282, 72.84005], [19.04316, 72.83989], [19.04399, 72.83948], [19.0445, 72.83923], [19.04488, 72.83906], [19.04589, 72.83855], [19.04625, 72.83838], [19.04674, 72.83825], [19.04773, 72.83825], [19.04792, 72.83825], [19.04799, 72.83824], [19.04852, 72.83824], [19.04871, 72.83824], [19.05012, 72.83822], [19.05017, 72.83835], [19.05022, 72.83852], [19.05044, 72.8391], [19.05079, 72.84003], [19.05092, 72.8406], [19.0513, 72.84153], [19.0516, 72.84227], [19.05194, 72.8431], [19.0521, 72.8435], [19.05253, 72.84457], [19.05266, 72.84488], [19.05272, 72.84505], [19.05292, 72.84533], [19.05314, 72.84554], [19.05345, 72.8458], [19.05366, 72.84593], [19.05392, 72.84608], [19.05409, 72.84616], [19.05439, 72.84627], [19.05456, 72.84633], [19.05476, 72.84638], [19.05494, 72.84642], [19.05507, 72.84643], [19.05524, 72.84645], [19.05554, 72.84645], [19.05588, 72.84645], [19.05757, 72.84646], [19.05798, 72.84644], [19.05846, 72.84645], [19.05891, 72.84646], [19.05924, 72.84646], [19.0632, 72.84652], [19.06367, 72.84653], [19.07134, 72.84667], [19.07168, 72.84667], [19.0735, 72.84669], [19.07552, 72.84676], [19.07755, 72.84681], [19.07781, 72.84681], [19.07807, 72.84682], [19.07827, 72.84682], [19.07881, 72.84684], [19.08, 72.84689], [19.08013, 72.84689], [19.08038, 72.84688], [19.08059, 72.84684], [19.0811, 72.84673], [19.08224, 72.8465], [19.08333, 72.84627], [19.08364, 72.8462], [19.08387, 72.84616], [19.08419, 72.8461], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "lightblue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "lightblue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_569797ca3ff0fef30779bdecd77a9326.bindTooltip(
+                `<div>
+                     Truck 6 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_d62ad0407ced12529c3d820723b29633 = L.polyline(
+                [[18.93646, 72.83628], [18.9365, 72.8361], [18.93652, 72.83578], [18.93654, 72.83543], [18.93659, 72.83544], [18.93684, 72.83542], [18.93735, 72.83535], [18.93768, 72.83528], [18.938, 72.83522], [18.93837, 72.83508], [18.93847, 72.8349], [18.93863, 72.8347], [18.93871, 72.83463], [18.93925, 72.8348], [18.93928, 72.8348], [18.9393, 72.8348], [18.93959, 72.8348], [18.93972, 72.8348], [18.93982, 72.83479], [18.9399, 72.83479], [18.94034, 72.83476], [18.94112, 72.83468], [18.94209, 72.83457], [18.94371, 72.8344], [18.94406, 72.83437], [18.94427, 72.83434], [18.94446, 72.83434], [18.94456, 72.83436], [18.94465, 72.83439], [18.94483, 72.83447], [18.94515, 72.83463], [18.94636, 72.83506], [18.94669, 72.83516], [18.94701, 72.83523], [18.94721, 72.83526], [18.94775, 72.83534], [18.94794, 72.83535], [18.94817, 72.83532], [18.94843, 72.83522], [18.94875, 72.83505], [18.94929, 72.8348], [18.94948, 72.83472], [18.94972, 72.83464], [18.95007, 72.83457], [18.95047, 72.83452], [18.95079, 72.83451], [18.9511, 72.83445], [18.95266, 72.83404], [18.95286, 72.83397], [18.9531, 72.83387], [18.95329, 72.83373], [18.95347, 72.83358], [18.95379, 72.83323], [18.95395, 72.83307], [18.9541, 72.83299], [18.95433, 72.83293], [18.95459, 72.83287], [18.95483, 72.83285], [18.95527, 72.8328], [18.9555, 72.83277], [18.95587, 72.83271], [18.95621, 72.83267], [18.95659, 72.83261], [18.95675, 72.83257], [18.95688, 72.8325], [18.957, 72.83236], [18.95723, 72.83212], [18.95739, 72.83202], [18.95756, 72.83199], [18.95795, 72.83195], [18.95822, 72.8319], [18.95865, 72.83177], [18.95884, 72.83173], [18.95922, 72.8317], [18.9601, 72.83171], [18.96031, 72.83173], [18.96063, 72.83181], [18.9609, 72.83188], [18.96111, 72.8319], [18.96143, 72.83191], [18.96187, 72.83192], [18.96241, 72.83197], [18.96273, 72.83199], [18.96355, 72.83202], [18.96363, 72.83203], [18.96389, 72.83205], [18.96456, 72.83213], [18.96475, 72.83216], [18.96496, 72.8322], [18.96501, 72.83221], [18.96531, 72.8323], [18.96563, 72.83239], [18.96607, 72.83251], [18.9664, 72.8326], [18.96698, 72.83266], [18.9676, 72.83268], [18.96775, 72.83268], [18.96803, 72.83269], [18.96812, 72.83268], [18.96841, 72.83266], [18.96889, 72.83263], [18.96917, 72.83261], [18.97051, 72.83255], [18.97074, 72.83254], [18.97124, 72.83254], [18.97166, 72.83255], [18.97178, 72.83255], [18.97192, 72.83256], [18.97209, 72.83261], [18.97226, 72.83268], [18.97246, 72.83282], [18.97271, 72.83305], [18.97284, 72.83316], [18.97291, 72.83322], [18.97309, 72.83336], [18.97323, 72.83345], [18.9733, 72.83348], [18.97345, 72.83353], [18.97408, 72.83373], [18.97426, 72.83376], [18.97452, 72.83374], [18.97488, 72.8337], [18.97544, 72.83357], [18.97575, 72.83351], [18.97607, 72.83347], [18.97628, 72.83345], [18.97638, 72.83344], [18.97671, 72.83343], [18.97707, 72.83349], [18.97719, 72.83352], [18.97726, 72.83354], [18.9775, 72.83359], [18.97849, 72.83377], [18.97868, 72.83381], [18.98043, 72.83425], [18.98102, 72.83439], [18.98209, 72.83475], [18.98323, 72.8351], [18.98373, 72.83523], [18.98429, 72.83534], [18.98499, 72.83543], [18.98774, 72.83576], [18.98831, 72.83581], [18.98896, 72.83582], [18.98973, 72.83577], [18.99035, 72.83569], [18.99067, 72.83565], [18.99087, 72.83565], [18.99113, 72.83571], [18.99137, 72.83584], [18.99208, 72.83628], [18.99231, 72.83637], [18.99261, 72.83641], [18.99451, 72.83658], [18.99527, 72.83663], [18.99564, 72.8367], [18.99617, 72.83687], [18.99663, 72.83712], [18.99713, 72.83738], [18.99745, 72.83751], [18.99784, 72.83753], [18.99831, 72.83753], [18.99889, 72.83754], [18.99929, 72.83761], [18.99956, 72.83766], [19.00051, 72.83782], [19.001, 72.83796], [19.00111, 72.838], [19.00153, 72.83814], [19.00208, 72.8383], [19.0023, 72.83836], [19.00245, 72.8384], [19.0031, 72.83854], [19.00331, 72.8386], [19.00359, 72.83869], [19.00393, 72.8388], [19.00413, 72.8388], [19.00442, 72.83889], [19.00449, 72.83891], [19.00469, 72.83899], [19.00495, 72.83915], [19.00508, 72.83925], [19.00522, 72.83937], [19.00531, 72.83946], [19.00539, 72.83954], [19.00546, 72.83962], [19.00561, 72.83976], [19.00562, 72.83978], [19.0058, 72.83994], [19.00608, 72.84013], [19.00643, 72.84039], [19.00648, 72.84042], [19.00666, 72.84053], [19.00698, 72.84072], [19.00739, 72.84092], [19.00752, 72.84099], [19.00757, 72.84101], [19.00775, 72.84107], [19.00794, 72.84113], [19.0082, 72.84122], [19.00838, 72.84128], [19.00846, 72.84131], [19.00877, 72.84144], [19.00886, 72.84147], [19.00912, 72.84159], [19.00914, 72.8416], [19.00917, 72.84161], [19.00949, 72.8418], [19.00964, 72.8419], [19.01013, 72.84221], [19.01046, 72.84242], [19.01073, 72.84259], [19.01106, 72.84282], [19.01111, 72.84294], [19.01202, 72.84354], [19.01291, 72.84413], [19.01326, 72.84432], [19.01349, 72.84448], [19.01375, 72.84465], [19.01395, 72.84478], [19.01478, 72.84534], [19.01553, 72.84589], [19.01569, 72.84601], [19.01606, 72.84629], [19.01621, 72.8464], [19.0163, 72.84647], [19.01638, 72.84653], [19.01667, 72.84675], [19.01702, 72.847], [19.01708, 72.84705], [19.01734, 72.84723], [19.01736, 72.84725], [19.01751, 72.84735], [19.01757, 72.84739], [19.01766, 72.84741], [19.01775, 72.84739], [19.01785, 72.84739], [19.01795, 72.84742], [19.01811, 72.84728], [19.01839, 72.84685], [19.01922, 72.84559], [19.02006, 72.84429], [19.02022, 72.84404], [19.02037, 72.84381], [19.02071, 72.84328], [19.02086, 72.84304], [19.02089, 72.84297], [19.02094, 72.84287], [19.021, 72.84268], [19.02101, 72.84257], [19.02103, 72.84216], [19.02107, 72.84203], [19.02112, 72.84197], [19.02118, 72.84196], [19.02125, 72.84196], [19.02153, 72.84219], [19.0217, 72.84231], [19.02187, 72.84242], [19.02199, 72.84246], [19.02215, 72.84248], [19.02238, 72.84248], [19.02248, 72.84247], [19.02261, 72.84245], [19.02278, 72.8424], [19.02288, 72.84236], [19.02297, 72.84231], [19.02314, 72.84214], [19.0233, 72.84189], [19.02353, 72.84153], [19.02372, 72.84123], [19.02429, 72.84091], [19.02456, 72.84076], [19.025, 72.84054], [19.0251, 72.84041], [19.02517, 72.84046], [19.02547, 72.84064], [19.02564, 72.84075], [19.02656, 72.84095], [19.028, 72.84125], [19.02856, 72.84135], [19.0293, 72.84153], [19.02954, 72.84158], [19.03, 72.84168], [19.03038, 72.84176], [19.03056, 72.8418], [19.03064, 72.84181], [19.03153, 72.842], [19.03202, 72.84204], [19.03208, 72.84205], [19.03251, 72.84208], [19.03319, 72.84214], [19.03424, 72.84223], [19.0354, 72.84231], [19.03616, 72.84233], [19.03702, 72.8422], [19.03818, 72.842], [19.03848, 72.84195], [19.03863, 72.84193], [19.03892, 72.84187], [19.03904, 72.84182], [19.04001, 72.84145], [19.04069, 72.84112], [19.04206, 72.84045], [19.04282, 72.84005], [19.04316, 72.83989], [19.04399, 72.83948], [19.0445, 72.83923], [19.04488, 72.83906], [19.04589, 72.83855], [19.04625, 72.83838], [19.04674, 72.83825], [19.04773, 72.83825], [19.04792, 72.83825], [19.04799, 72.83824], [19.04852, 72.83824], [19.04871, 72.83824], [19.05012, 72.83822], [19.05017, 72.83835], [19.05022, 72.83852], [19.05044, 72.8391], [19.05079, 72.84003], [19.05092, 72.8406], [19.0513, 72.84153], [19.0516, 72.84227], [19.05194, 72.8431], [19.0521, 72.8435], [19.05253, 72.84457], [19.05266, 72.84488], [19.05272, 72.84505], [19.05292, 72.84533], [19.05314, 72.84554], [19.05345, 72.8458], [19.05366, 72.84593], [19.05392, 72.84608], [19.05409, 72.84616], [19.05439, 72.84627], [19.05456, 72.84633], [19.05476, 72.84638], [19.05494, 72.84642], [19.05507, 72.84643], [19.05524, 72.84645], [19.05554, 72.84645], [19.05588, 72.84645], [19.05757, 72.84646], [19.05798, 72.84644], [19.05846, 72.84645], [19.05891, 72.84646], [19.05924, 72.84646], [19.0632, 72.84652], [19.06367, 72.84653], [19.07134, 72.84667], [19.07168, 72.84667], [19.0735, 72.84669], [19.07552, 72.84676], [19.07755, 72.84681], [19.07781, 72.84681], [19.07807, 72.84682], [19.07827, 72.84682], [19.07881, 72.84684], [19.08, 72.84689], [19.08013, 72.84689], [19.08038, 72.84688], [19.08059, 72.84684], [19.0811, 72.84673], [19.08224, 72.8465], [19.08333, 72.84627], [19.08364, 72.8462], [19.08387, 72.84616], [19.08419, 72.8461], [19.08436, 72.84607], [19.08448, 72.84603], [19.08485, 72.8459], [19.08511, 72.84581], [19.08543, 72.84564], [19.08565, 72.84549], [19.08596, 72.84524], [19.0865, 72.84478], [19.08683, 72.84449], [19.08698, 72.84436], [19.08741, 72.844], [19.08778, 72.84378], [19.08808, 72.84366], [19.08845, 72.84356], [19.0886, 72.84353], [19.08877, 72.84349], [19.089, 72.84347], [19.08923, 72.84347], [19.0896, 72.84352], [19.08991, 72.8436], [19.09017, 72.8437], [19.09031, 72.84376], [19.09043, 72.84381], [19.09065, 72.84395], [19.09082, 72.84407], [19.09108, 72.84428], [19.09125, 72.84447], [19.09142, 72.84468], [19.09167, 72.84511], [19.09177, 72.8453], [19.09183, 72.84546], [19.09197, 72.84594], [19.09211, 72.84663], [19.09232, 72.84776], [19.0925, 72.84869], [19.09265, 72.84936], [19.09283, 72.84986], [19.09295, 72.85012], [19.09304, 72.8503], [19.09312, 72.85049], [19.09318, 72.85059], [19.09322, 72.85065], [19.09328, 72.85076], [19.09337, 72.85089], [19.09365, 72.85125], [19.09401, 72.85163], [19.09436, 72.85194], [19.0948, 72.85223], [19.09523, 72.85244], [19.09566, 72.85262], [19.09601, 72.85274], [19.09656, 72.85292], [19.09779, 72.85336], [19.09898, 72.85382], [19.09922, 72.85391], [19.09957, 72.854], [19.10009, 72.85422], [19.10068, 72.8544], [19.10123, 72.8545], [19.10154, 72.85452], [19.10193, 72.8545], [19.10238, 72.85442], [19.10344, 72.8542], [19.10356, 72.85417], [19.10607, 72.85359], [19.10617, 72.85357], [19.10632, 72.85354], [19.10691, 72.85341], [19.10713, 72.85337], [19.10739, 72.85337], [19.10769, 72.85338], [19.10794, 72.85342], [19.10829, 72.85349], [19.11253, 72.85446], [19.11413, 72.85478], [19.11876, 72.85545], [19.12021, 72.85571], [19.12305, 72.85637], [19.12356, 72.85649], [19.12382, 72.8565], [19.12409, 72.85651], [19.12449, 72.85646], [19.12473, 72.85641], [19.12513, 72.85625], [19.12558, 72.856], [19.12613, 72.85563], [19.12637, 72.85551], [19.12652, 72.85543], [19.1269, 72.85531], [19.12729, 72.85526], [19.13089, 72.85518], [19.13322, 72.85507], [19.13486, 72.85499], [19.13685, 72.85493], [19.13699, 72.85493], [19.13708, 72.85493], [19.13772, 72.85492], [19.13899, 72.85484], [19.1407, 72.85476], [19.14109, 72.85477], [19.14148, 72.85483], [19.14179, 72.85491], [19.14203, 72.85498], [19.14449, 72.85577], [19.14487, 72.85587], [19.14509, 72.85592], [19.14531, 72.85595], [19.1469, 72.8561], [19.14908, 72.8563], [19.14967, 72.85635], [19.15031, 72.85643], [19.15258, 72.85664], [19.15323, 72.85669], [19.15403, 72.85672], [19.15484, 72.85685], [19.15589, 72.85704], [19.1589, 72.85747], [19.15911, 72.8575], [19.15958, 72.85757], [19.16038, 72.85769], [19.16047, 72.85771], [19.16094, 72.85778], [19.16095, 72.8577], [19.16175, 72.8578], [19.16251, 72.85789], [19.1634, 72.85798], [19.16405, 72.85809], [19.16445, 72.85815], [19.16568, 72.8583], [19.1657, 72.8583], [19.16621, 72.85836], [19.16615, 72.85872], [19.16614, 72.85898], [19.16852, 72.85924], [19.16916, 72.85931], [19.16976, 72.85937], [19.16999, 72.85939], [19.17144, 72.85952], [19.17256, 72.85963], [19.17281, 72.85973], [19.173, 72.85985], [19.17315, 72.86], [19.17325, 72.8602]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_7b24f8dfb38991f0ba30b21a5d7238be);
+        
+    
+            poly_line_d62ad0407ced12529c3d820723b29633.bindTooltip(
+                `<div>
+                     Truck 7 Route
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>

@@ -1,3 +1,113 @@
 2025-02-09 05:55:51,848 - ERROR - Geocoding error: HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Max retries exceeded with url: /search?q=Oberoi+Mall&format=json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001720DB21940>: Failed to resolve 'nominatim.openstreetmap.org' ([Errno 11001] getaddrinfo failed)"))
 2025-02-09 05:56:03,108 - ERROR - Geocoding error: HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Max retries exceeded with url: /search?q=Oberoi+Mall&format=json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001720DBAED50>: Failed to resolve 'nominatim.openstreetmap.org' ([Errno 11001] getaddrinfo failed)"))
 2025-02-09 05:56:14,185 - ERROR - Geocoding error: HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Max retries exceeded with url: /search?q=Oberoi+Mall&format=json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001720DBAFB10>: Failed to resolve 'nominatim.openstreetmap.org' ([Errno 11001] getaddrinfo failed)"))
+2025-02-09 07:32:04,957 - INFO - 
+        Truck 1 Details:
+        - Load: 45kg
+        - Warehouses Visited: 1
+        - Route Distance: 54.0km
+        - Route Cost: $369.94
+        - Path: [(19.08856, 73.11987), (19.08872, 73.11998)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:05,451 - INFO - 
+        Truck 2 Details:
+        - Load: 140kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:05,949 - INFO - 
+        Truck 3 Details:
+        - Load: 30kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:06,449 - INFO - 
+        Truck 4 Details:
+        - Load: 270kg
+        - Warehouses Visited: 1
+        - Route Distance: 46.1km
+        - Route Cost: $330.26
+        - Path: [(19.02577, 73.10129), (19.02537, 73.1013)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:06,951 - INFO - 
+        Truck 5 Details:
+        - Load: 122kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:07,448 - INFO - 
+        Truck 6 Details:
+        - Load: 70kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:32:07,449 - INFO - Total Delivery Cost: $1676.60
+2025-02-09 07:32:08,570 - INFO - Map opened in default browser
+2025-02-09 07:32:08,571 - INFO - Open delivery_routes.html in your browser to view the delivery routes.
+2025-02-09 07:40:13,422 - INFO - 
+        Truck 1 Details:
+        - Load: 90kg
+        - Warehouses Visited: 1
+        - Route Distance: 37.2km
+        - Route Cost: $285.84
+        - Path: [(19.28125, 73.048), (19.28123, 73.04826)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:13,922 - INFO - 
+        Truck 2 Details:
+        - Load: 140kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:14,423 - INFO - 
+        Truck 3 Details:
+        - Load: 260kg
+        - Warehouses Visited: 1
+        - Route Distance: 46.1km
+        - Route Cost: $330.26
+        - Path: [(19.02577, 73.10129), (19.02537, 73.1013)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:14,921 - INFO - 
+        Truck 4 Details:
+        - Load: 30kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:15,423 - INFO - 
+        Truck 5 Details:
+        - Load: 270kg
+        - Warehouses Visited: 1
+        - Route Distance: 24.6km
+        - Route Cost: $222.88
+        - Path: [(19.00998, 72.90168), (19.00994, 72.90158)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:15,925 - INFO - 
+        Truck 6 Details:
+        - Load: 124kg
+        - Warehouses Visited: 2
+        - Route Distance: 71.1km
+        - Route Cost: $455.55
+        - Path: [(19.02577, 73.10129), (19.02537, 73.1013)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:16,421 - INFO - 
+        Truck 7 Details:
+        - Load: 70kg
+        - Warehouses Visited: 1
+        - Route Distance: 28.8km
+        - Route Cost: $244.10
+        - Path: [(18.93646, 72.83628), (18.9365, 72.8361)]...[(19.17315, 72.86), (19.17325, 72.8602)] 
+        
+2025-02-09 07:40:16,422 - INFO - Total Delivery Cost: $2026.84
+2025-02-09 07:40:16,586 - INFO - Map opened in default browser
+2025-02-09 07:40:16,587 - INFO - Open delivery_routes.html in your browser to view the delivery routes.
