@@ -32,7 +32,7 @@ st.markdown(f"""
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 html {{
-    font-family: 'Press Start 2P', cursive;
+    font-family: 'Press+Start+2P', cursive;
     scroll-behavior: smooth;
     color: #00FFFF; /* Cyan color */
     background-color: #000000; /* Black background */
@@ -239,37 +239,42 @@ class RoutePlanner:
         retries = Retry(total=3, backoff_factor=1, status_forcelist=[500,502,503,504])
         self.session.mount('https://', HTTPAdapter(max_retries=retries))
 
-    def get_matrix(self, coordinates):
-        coord_str = ";".join(f"{pt[1]},{pt[0]}" for pt in coordinates)
-        response = self.session.get(
-            f"http://router.project-osrm.org/table/v1/driving/{coord_str}",
-            params={"annotations": "distance"},
-            timeout=10
-        )
-        return response.json().get('distances', []) if response.ok else None
+    def validate_coordinates(self, coordinates):
+        if not coordinates:
+            return False
+        for coord in coordinates:
+            if not isinstance(coord, (tuple, list)) or len(coord) != 2:
+                return False
+            lat, lon = coord
+            if not (-90 <= lat <= 90) or not (-180 <= lon <= 180):
+                return False
+        return True
 
     def plan_route(self, warehouses, destination):
-        if not warehouses:
+        if not self.validate_coordinates(warehouses + [destination]):
+            logging.error("Invalid coordinates for route planning")
             return None
             
-        if len(warehouses) == 1:
-            coords = f"{warehouses[0][1]},{warehouses[0][0]};{destination[1]},{destination[0]}"
-        else:
-            matrix = self.get_matrix(warehouses + [destination])
-            if not matrix: return None
-            
-            best_perm = min(
-                itertools.permutations(range(len(warehouses))),
-                key=lambda p: sum(matrix[p[i]][p[i+1]] for i in range(len(p)-1)) + matrix[p[-1]][len(warehouses)]
-            )
-            ordered = [warehouses[i] for i in best_perm]
-            coords = ";".join(f"{pt[1]},{pt[0]}" for pt in ordered + [destination])
+        if not warehouses:
+            return None
 
-        response = self.session.get(
-            f"http://router.project-osrm.org/route/v1/driving/{coords}",
-            params={"overview": "full", "geometries": "polyline"}
-        )
-        return response.json().get('routes', [{}])[0] if response.ok else None
+        try:
+            waypoints = ";".join(f"{lon},{lat}" for lat, lon in warehouses)
+            destination_str = f"{destination[1]},{destination[0]}"
+            coords_str = f"{waypoints};{destination_str}"
+
+            response = self.session.get(
+                f"http://router.project-osrm.org/route/v1/driving/{coords_str}",
+                params={"overview": "full", "geometries": "polyline"}
+            )
+            if response.ok:
+                route_data = response.json().get('routes', [{}])[0]
+                route_data['decoded_path'] = polyline.decode(route_data.get('geometry', ''))
+                return route_data
+            return None
+        except Exception as e:
+            logging.error(f"Routing error: {e}")
+            return None
 
 class MapVisualizer:
     @staticmethod
@@ -287,9 +292,9 @@ class MapVisualizer:
             icon=folium.Icon(color='black', icon='cloud', prefix='fa')
         ).add_to(m)
 
-        colors = ["#00FFFF", "#FF00FF", "#00FF00", "#FFFF00", "#FF0000"]  # Retro colors
+        colors = ["#00FFFF", "#FF00FF", "#00FF00", "#FFFF00", "#FF0000"]
         for idx, route in enumerate(routes):
-            points = polyline.decode(route['geometry'])
+            points = route['decoded_path']
             folium.PolyLine(
                 points,
                 color=colors[idx % len(colors)],
