@@ -14,8 +14,57 @@ from requests.adapters import HTTPAdapter, Retry
 from loc3 import GeoLocator, MapVisualizer, RoutePlanner, WarehouseManager, merge_trucks
 from Inventory import initialize_warehouse_db
 
-# Initialize the warehouse database
-initialize_warehouse_db()
+def get_base_data_from_db():
+    """Fetch base data from warehouse database"""
+    try:
+        with sqlite3.connect("warehouse.db") as conn:
+            cursor = conn.cursor()
+            # Get data from first warehouse (table "1")
+            cursor.execute('SELECT Item, "Weight per aItem (kg)" FROM "1"')
+            return cursor.fetchall()
+    except Exception as e:
+        print(f"Error fetching base data: {str(e)}")
+        return []
+
+# Add this function after imports and before initializing the database
+def check_inventory_levels():
+    """Check if total inventory across all warehouses is below 15%"""
+    try:
+        with sqlite3.connect("warehouse.db") as conn:
+            cursor = conn.cursor()
+            
+            # Get base data from database
+            base_data = get_base_data_from_db()
+            if not base_data:
+                return True  # Reinitialize if can't get base data
+            
+            # Calculate total quantities
+            base_quantities = sum([qty for _, qty, _ in base_data])
+            total_warehouses = 20
+            max_total_inventory = base_quantities * total_warehouses
+            
+            # Calculate current total inventory
+            current_total = 0
+            for i in range(1, 21):
+                cursor.execute(f'SELECT SUM(Quantity) FROM "{i}"')
+                warehouse_total = cursor.fetchone()[0] or 0
+                current_total += warehouse_total
+            
+            # Calculate percentage
+            inventory_percentage = (current_total / max_total_inventory) * 100
+            return inventory_percentage <= 15
+            
+    except Exception as e:
+        print(f"Error checking inventory: {str(e)}")
+        return True  # Reinitialize on error to be safe
+
+# Replace the initial database initialization with this conditional check
+if check_inventory_levels():
+    print("⚠️ Inventory below 15% - Reinitializing warehouse database...")
+    initialize_warehouse_db()
+    print("✅ Database reinitialized with fresh inventory")
+else:
+    print("✅ Inventory levels adequate - Continuing with existing database")
 
 def add_bg_from_local(image_file):
     with open(image_file, "rb") as file:
