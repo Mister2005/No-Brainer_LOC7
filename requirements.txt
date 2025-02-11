@@ -1,11 +1,11 @@
-streamlit==1.29.0
+streamlit==1.37.0
 folium==0.15.1
 streamlit-folium==0.14.0
 pandas==2.2.0
-requests==2.31.0
+requests==2.32.2
 polyline==2.0.2
 inquirer==3.1.4
 python-editor==1.0.4
 base64io==1.0.3
 geopy==2.4.1
-Pillow==10.2.0
+Pillow==10.3.0
