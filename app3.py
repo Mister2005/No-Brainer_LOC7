@@ -9,7 +9,7 @@ import folium
 import streamlit as st
 import time
 import base64
-from streamlit_folium import folium_static
+from streamlit_folium import st_folium  # Changed from folium_static to st_folium
 from requests.adapters import HTTPAdapter, Retry
 from loc3 import GeoLocator, MapVisualizer, RoutePlanner, WarehouseManager, merge_trucks
 from Inventory import initialize_warehouse_db
@@ -232,7 +232,7 @@ def main():
             # Create and display map
             st.subheader("🗺️ Route Visualization")
             map_obj = MapVisualizer.create_map(parsed_dest, routes, warehouse_coords)
-            folium_static(map_obj, height=500)
+            st_folium(map_obj, height=500)  # Changed from folium_static to st_folium
             
         except Exception as e:
             st.error(f"An error occurred: {str(e)}")
